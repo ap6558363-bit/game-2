@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="sah">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Саҥа дьылынан! • С Новым годом! 🎄</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 20%, #16423c 0%, #0a1f1c 55%, #040d0c 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+      color: #f8f5ec;
+      position: relative;
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 30px;
+      padding: 3px;
+      z-index: 20;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(248, 245, 236, 0.7);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
+      color: #0a1f1c;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+    }
+
+    .title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #fff3c4 0%, #e5c158 50%, #b88a1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.3));
+      z-index: 5;
+    }
+    .subtitle {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(232, 224, 208, 0.75);
+      margin-bottom: 24px;
+      z-index: 5;
+    }
+
+    .paper {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(229, 193, 88, 0.08);
+      color: #fffaf0;
+      padding: 24px 26px;
+      border-radius: 20px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.4;
+      max-width: 340px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      transform: scale(0.96);
+      transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 5;
+    }
+    .paper.open {
+      transform: scale(1);
+      background: rgba(255, 250, 240, 0.12);
+      border-color: rgba(229, 193, 88, 0.85);
+      box-shadow: 0 0 35px rgba(229, 193, 88, 0.3), inset 0 0 25px rgba(229, 193, 88, 0.15);
+    }
+
+    .cookie-wrapper {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      touch-action: none;
+    }
+    .glow-bg {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.45) 0%, rgba(229, 193, 88, 0) 70%);
+      filter: blur(8px);
+      transition: all 0.5s ease;
+      pointer-events: none;
+    }
+    .cookie-wrapper.opened .glow-bg {
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba(255, 230, 130, 0.75) 0%, rgba(229, 193, 88, 0) 72%);
+    }
+
+    .progress-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .progress-ring__circle {
+      stroke-dasharray: 515.22;
+      stroke-dashoffset: 515.22;
+      transition: opacity 0.4s ease;
+    }
+    .cookie-wrapper.opened .progress-ring__circle {
+      opacity: 0.3;
+    }
+
+    .cookie-split-box {
+      position: relative;
+      width: 145px;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cookie-wrapper.holding .cookie-split-box {
+      animation: vibrate 0.14s infinite;
+    }
+    @keyframes vibrate {
+      0%, 100% { transform: scale(1.06) rotate(-2deg); }
+      50% { transform: scale(1.1) rotate(2deg); }
+    }
+
+    .cookie-half {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cookie-half svg {
+      width: 132px;
+      height: 132px;
+    }
+    .cookie-left {
+      clip-path: polygon(0 0, 50.5% 0, 50.5% 100%, 0 100%);
+    }
+    .cookie-right {
+      clip-path: polygon(49.5% 0, 100% 0, 100% 100%, 49.5% 100%);
+    }
+    .cookie-wrapper.opened .cookie-left {
+      transform: translate(-34px, 8px) rotate(-18deg);
+    }
+    .cookie-wrapper.opened .cookie-right {
+      transform: translate(34px, 8px) rotate(18deg);
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(232, 224, 208, 0.75);
+      min-height: 20px;
+      z-index: 5;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      z-index: 5;
+    }
+
+    .save-btn {
+      background: linear-gradient(135deg, #f3d479 0%, #c89d28 100%);
+      color: #0a1f1c;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+    .save-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8f5ec;
+      border: 1px solid rgba(229, 193, 88, 0.5);
+      box-shadow: none;
+    }
+    .save-btn:active {
+      transform: scale(0.95);
+    }
+    .save-btn.visible {
+      display: inline-flex;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      animation: fly 1.3s ease-out forwards;
+      z-index: 15;
+    }
+    @keyframes fly {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(180deg); opacity: 0; }
+    }
+
+    .snow {
+      position: absolute;
+      top: -25px;
+      color: #fffaf0;
+      opacity: 0.45;
+      pointer-events: none;
+      animation: snowfall linear infinite;
+      z-index: 1;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(108vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lang-switch">
+    <button class="lang-btn active" id="btnSah" onclick="setLang('sah')">Сахалыы</button>
+    <button class="lang-btn" id="btnRu" onclick="setLang('ru')">Русский</button>
+  </div>
+
+  <div class="title" id="title">Саҥа дьылынан! 🎄</div>
+  <div class="subtitle" id="subtitle">Бэчиэнньэни баттаан тутан тур (1.5 сөк.)</div>
+
+  <div class="paper" id="paper">
+    Алҕас арыллыбатын диэн бэчиэнньэни тарбаххынан баттаан тутан тур ✨
+  </div>
+
+  <div class="cookie-wrapper" id="cookieBtn">
+    <div class="glow-bg"></div>
+    <svg class="progress-ring" width="180" height="180" viewBox="0 0 180 180">
+      <circle stroke="rgba(229, 193, 88, 0.2)" stroke-width="5" fill="transparent" r="82" cx="90" cy="90"/>
+      <circle class="progress-ring__circle" id="progressCircle" stroke="#f3d479" stroke-width="5" stroke-linecap="round" fill="transparent" r="82" cx="90" cy="90"/>
+    </svg>
+
+    <div class="cookie-split-box">
+      <div class="cookie-half cookie-left">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cookieGradL" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#f6cf78"/>
+              <stop offset="60%" stop-color="#d4963a"/>
+              <stop offset="100%" stop-color="#9e6318"/>
+            </radialGradient>
+          </defs>
+          <path d="M 70 18 C 30 18, 12 48, 16 82 C 20 112, 46 124, 70 110 C 86 100, 94 78, 70 64 C 52 54, 56 32, 70 18 Z" fill="url(#cookieGradL)" stroke="#7a480d" stroke-width="2.5"/>
+          <path d="M 32 45 Q 52 38, 65 55" fill="none" stroke="#fbe3a8" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="38" cy="76" r="2.2" fill="#8f5614" opacity="0.5"/>
+          <circle cx="48" cy="92" r="1.8" fill="#8f5614" opacity="0.5"/>
+          <circle cx="30" cy="60" r="1.6" fill="#8f5614" opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="cookie-half cookie-right">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cookieGradR" cx="60%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#f6cf78"/>
+              <stop offset="60%" stop-color="#d4963a"/>
+              <stop offset="100%" stop-color="#9e6318"/>
+            </radialGradient>
+          </defs>
+          <path d="M 70 18 C 110 18, 128 48, 124 82 C 120 112, 94 124, 70 110 C 54 100, 46 78, 70 64 C 88 54, 84 32, 70 18 Z" fill="url(#cookieGradR)" stroke="#7a480d" stroke-width="2.5"/>
+          <path d="M 108 45 Q 88 38, 75 55" fill="none" stroke="#fbe3a8" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="102" cy="76" r="2.2" fill="#8f5614" opacity="0.5"/>
+          <circle cx="92" cy="92" r="1.8" fill="#8f5614" opacity="0.5"/>
+          <circle cx="110" cy="60" r="1.6" fill="#8f5614" opacity="0.45"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">Тарбаххынан баттаа 👆</div>
+
+  <div class="actions">
+    <button class="save-btn" id="saveBtn" onclick="copyPrediction()">📋 Төлгөнү устан ыл</button>
+    <button class="save-btn secondary" id="resetBtn" onclick="resetCookie()">🔄 Саҥаттан</button>
+  </div>
+
+  <script>
+    let currentLang = 'sah';
+    let isHolding = false;
+    let isOpened = false;
+    let holdStart = 0;
+    let animFrame = null;
+    let currentPredictionIndex = -1;
+    const HOLD_DURATION = 1500;
+    const CIRCUMFERENCE = 2 * Math.PI * 82;
+
+    const i18n = {
+      sah: {
+        title: "Саҥа дьылынан! 🎄",
+        subtitle: "Бэчиэнньэни баттаан тутан тур (1.5 сөк.)",
+        paperDefault: "Алҕас арыллыбатын диэн бэчиэнньэни тарбаххынан баттаан тутан тур ✨",
+        hintDefault: "Тарбаххынан баттаа 👆",
+        hintHolding: "Өссө кыратык тутан тур... ✨",
+        hintOpened: "Саҥа дьыллааҕы алгыһыҥ арылынна! 🎉",
+        saveBtn: "📋 Төлгөнү устан ыл",
+        copiedBtn: "✅ Уһулунна!",
+        resetBtn: "🔄 Саҥаттан",
+        predictions: [
+          "Саҥа дьылга үгүс үөрүү, дьол-соргу уонна улахан ситиһиилэр эйигин күүтэллэр! ✨",
+          "Баҕа санааҥ барыта туолуоҕа, дьиэ кэргэҥҥэр эйэ уонна уйгу-быйаҥ олохсуйуо! 🏡",
+          "Кэлэр сыл саҥа суоллары, үтүө дьону уонна умнуллубат кэрэ түгэннэри бэлэхтиэ! 🌟",
+          "Доруобуйаҥ чэгиэн, санааҥ күүстээх буолуо — туруоруммут сыалгын барытын ситиһиэҥ! 💪",
+          "Үп-харчы үксүө, үлэҥ-хамнаһыҥ табыллыа, хас биирдии күнүҥ ситиһиинэн туолуо! 💰",
+          "Сүрэххэр таптал уота умайыа, чугас дьонуҥ өрүү аттыгар баар буолуохтара! ❤️",
+          "Айан-сырыы элбиэ, саҥа сирдэри көрүөҥ уонна кэрэ иэйиилэринэн баайыныаҥ! ✈️",
+          "Саҕалаабыт дьыалаҥ барыта үтүө түмүктээх буолуо, табыллыы эйигин батыһыа! 🍀"
+        ]
+      },
+      ru: {
+        title: "С Новым годом! 🎄",
+        subtitle: "Удерживай печенье пальцем (1.5 сек.)",
+        paperDefault: "Зажми и удерживай печенье, чтобы случайно не открыть предсказание ✨",
+        hintDefault: "Нажми и удерживай 👆",
+        hintHolding: "Ещё немного, магия рядом... ✨",
+        hintOpened: "Твоё новогоднее предсказание открыто! 🎉",
+        saveBtn: "📋 Скопировать текст",
+        copiedBtn: "✅ Скопировано!",
+        resetBtn: "🔄 Ещё раз",
+        predictions: [
+          "В Новом году тебя ждут большая радость, удача и яркие победы во всех начинаниях! ✨",
+          "Все заветные желания исполнятся, а в доме поселятся тепло, уют и благополучие! 🏡",
+          "Грядущий год откроет новые дороги, подарит верных друзей и незабываемые моменты! 🌟",
+          "Здоровье будет крепким, а энергия неиссякаемой — ты легко достигнешь любых целей! 💪",
+          "Финансовая удача улыбнётся тебе, а каждый день принесёт приятные сюрпризы! 💰",
+          "В сердце будет жить любовь и гармония, а близкие всегда поддержат и согреют! ❤️",
+          "Тебя ждут увлекательные путешествия, новые горизонты и море вдохновения! ✈️",
+          "Любое дело, за которое ты возьмёшься, принесёт блестящий результат и успех! 🍀"
+        ]
+      }
+    };
+
+    const cookieBtn = document.getElementById('cookieBtn');
+    const progressCircle = document.getElementById('progressCircle');
+    const paper = document.getElementById('paper');
+    const hint = document.getElementById('hint');
+    const saveBtn = document.getElementById('saveBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    progressCircle.style.strokeDasharray = `${CIRCUMFERENCE} ${CIRCUMFERENCE}`;
+    progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnSah').classList.toggle('active', lang === 'sah');
+      document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+
+      const t = i18n[lang];
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      saveBtn.textContent = t.saveBtn;
+      resetBtn.textContent = t.resetBtn;
+
+      if (isOpened && currentPredictionIndex >= 0) {
+        paper.textContent = t.predictions[currentPredictionIndex];
+        hint.textContent = t.hintOpened;
+      } else {
+        paper.textContent = t.paperDefault;
+        hint.textContent = isHolding ? t.hintHolding : t.hintDefault;
+      }
+    }
+
+    function setProgress(percent) {
+      const offset = CIRCUMFERENCE - (percent * CIRCUMFERENCE);
+      progressCircle.style.strokeDashoffset = offset;
+    }
+
+    function startHold(e) {
+      if (e.cancelable) e.preventDefault();
+      if (isOpened || isHolding) return;
+      isHolding = true;
+      holdStart = performance.now();
+      cookieBtn.classList.add('holding');
+      hint.textContent = i18n[currentLang].hintHolding;
+      animFrame = requestAnimationFrame(updateHold);
+    }
+
+    function updateHold(now) {
+      if (!isHolding) return;
+      const elapsed = now - holdStart;
+      const progress = Math.min(elapsed / HOLD_DURATION, 1);
+      setProgress(progress);
+
+      if (progress >= 1) {
+        openCookie();
+      } else {
+        animFrame = requestAnimationFrame(updateHold);
+      }
+    }
+
+    function cancelHold() {
+      if (!isHolding || isOpened) return;
+      isHolding = false;
+      cancelAnimationFrame(animFrame);
+      cookieBtn.classList.remove('holding');
+      setProgress(0);
+      hint.textContent = i18n[currentLang].hintDefault;
+    }
+
+    function openCookie() {
+      isHolding = false;
+      isOpened = true;
+      cancelAnimationFrame(animFrame);
+      cookieBtn.classList.remove('holding');
+      cookieBtn.classList.add('opened');
+      setProgress(1);
+
+      const list = i18n[currentLang].predictions;
+      currentPredictionIndex = Math.floor(Math.random() * list.length);
+      paper.textContent = list[currentPredictionIndex];
+      paper.classList.add('open');
+      hint.textContent = i18n[currentLang].hintOpened;
+
+      saveBtn.classList.add('visible');
+      resetBtn.classList.add('visible');
+
+      spawnParticles();
+      playChime();
+    }
+
+    function resetCookie() {
+      isOpened = false;
+      isHolding = false;
+      currentPredictionIndex = -1;
+      cookieBtn.classList.remove('opened', 'holding');
+      paper.classList.remove('open');
+      setProgress(0);
+
+      const t = i18n[currentLang];
+      paper.textContent = t.paperDefault;
+      hint.textContent = t.hintDefault;
+      saveBtn.textContent = t.saveBtn;
+      saveBtn.classList.remove('visible');
+      resetBtn.classList.remove('visible');
+    }
+
+    function copyPrediction() {
+      const text = paper.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          saveBtn.textContent = i18n[currentLang].copiedBtn;
+          setTimeout(() => {
+            saveBtn.textContent = i18n[currentLang].saveBtn;
+          }, 2000);
+        });
+      } else {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        saveBtn.textContent = i18n[currentLang].copiedBtn;
+        setTimeout(() => {
+          saveBtn.textContent = i18n[currentLang].saveBtn;
+        }, 2000);
+      }
+    }
+
+    function spawnParticles() {
+      const rect = cookieBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const icons = ['✨', '❄️', '🎄', '⭐', '🎉', '💫'];
+
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() * 0.3);
+        const dist = 85 + Math.random() * 85;
+        el.style.left = `${cx - 12}px`;
+        el.style.top = `${cy - 12}px`;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1350);
+      }
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.08 + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.08);
+          osc.stop(ctx.currentTime + idx * 0.08 + 0.65);
+        });
+      } catch (e) {}
+    }
+
+    function initSnow() {
+      const flakes = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 28; i++) {
+        const snow = document.createElement('div');
+        snow.className = 'snow';
+        snow.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        snow.style.left = `${Math.random() * 100}vw`;
+        snow.style.fontSize = `${10 + Math.random() * 14}px`;
+        snow.style.animationDuration = `${6 + Math.random() * 9}s`;
+        snow.style.animationDelay = `${-Math.random() * 10}s`;
+        document.body.appendChild(snow);
+      }
+    }
+
+    cookieBtn.addEventListener('mousedown', startHold);
+    cookieBtn.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('mouseup', cancelHold);
+    window.addEventListener('touchend', cancelHold);
+    window.addEventListener('touchcancel', cancelHold);
+
+    initSnow();
+  </script>
+</body>
+</html>
