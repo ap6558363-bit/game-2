@@ -16,8 +16,7 @@
     }
     body {
       margin: 0;
-      height: 100vh;
-      height: 100dvh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -26,15 +25,50 @@
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow: hidden;
       text-align: center;
-      padding: 20px;
+      padding: 60px 20px calc(24px + env(safe-area-inset-bottom));
       color: #f8f5ec;
       position: relative;
     }
 
-    .lang-switch {
+    .top-bar {
       position: absolute;
-      top: 18px;
-      right: 18px;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 30;
+    }
+    .left-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .name-edit-btn, .sound-btn {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f8f5ec;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+    .sound-btn {
+      padding: 7px 10px;
+    }
+    .sound-btn.muted {
+      opacity: 0.55;
+    }
+    .name-edit-btn:active, .sound-btn:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .lang-switch {
       display: flex;
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(10px);
@@ -42,7 +76,6 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 30px;
       padding: 3px;
-      z-index: 20;
     }
     .lang-btn {
       background: transparent;
@@ -51,15 +84,14 @@
       font-family: 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 25px;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
     .lang-btn.active {
       background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
       color: #0a1f1c;
-      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
     }
 
     .title {
@@ -67,20 +99,17 @@
       font-size: 32px;
       font-weight: 700;
       margin-bottom: 6px;
-      letter-spacing: 0.5px;
+      line-height: 1.15;
       background: linear-gradient(135deg, #fff3c4 0%, #e5c158 50%, #b88a1e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.3));
       z-index: 5;
-      max-width: 340px;
-      line-height: 1.15;
     }
     .subtitle {
       font-size: 13px;
-      font-weight: 400;
-      color: rgba(232, 224, 208, 0.75);
-      margin-bottom: 24px;
+      color: rgba(232, 224, 208, 0.78);
+      margin-bottom: 20px;
       z-index: 5;
     }
 
@@ -91,20 +120,21 @@
       border: 1px solid rgba(229, 193, 88, 0.45);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(229, 193, 88, 0.08);
       color: #fffaf0;
-      padding: 24px 26px;
+      padding: 20px 22px;
       border-radius: 20px;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 600;
       line-height: 1.35;
+      width: 100%;
       max-width: 340px;
       min-height: 115px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       transform: scale(0.96);
-      transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       z-index: 5;
     }
     .paper.open {
@@ -116,19 +146,19 @@
 
     .cookie-wrapper {
       position: relative;
-      width: 180px;
-      height: 180px;
+      width: 170px;
+      height: 170px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      z-index: 5;
+      z-index: 10;
       touch-action: none;
     }
     .glow-bg {
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 125px;
+      height: 125px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(229, 193, 88, 0.45) 0%, rgba(229, 193, 88, 0) 70%);
       filter: blur(8px);
@@ -136,8 +166,8 @@
       pointer-events: none;
     }
     .cookie-wrapper.opened .glow-bg {
-      width: 210px;
-      height: 210px;
+      width: 200px;
+      height: 200px;
       background: radial-gradient(circle, rgba(255, 230, 130, 0.75) 0%, rgba(229, 193, 88, 0) 72%);
     }
 
@@ -149,8 +179,8 @@
       pointer-events: none;
     }
     .progress-ring__circle {
-      stroke-dasharray: 515;
-      stroke-dashoffset: 515;
+      stroke-dasharray: 484;
+      stroke-dashoffset: 484;
       transition: stroke-dashoffset 0.05s linear, opacity 0.4s ease;
     }
     .cookie-wrapper.opened .progress-ring__circle {
@@ -159,11 +189,12 @@
 
     .cookie-split-box {
       position: relative;
-      width: 145px;
-      height: 145px;
+      width: 135px;
+      height: 135px;
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
     .cookie-wrapper.holding .cookie-split-box {
       animation: vibrate 0.14s infinite;
@@ -179,12 +210,13 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background-image: url('cookie.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
       filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cookie-half svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
     .cookie-left {
       clip-path: polygon(0 0, 50.5% 0, 50.5% 100%, 0 100%);
@@ -193,650 +225,692 @@
       clip-path: polygon(49.5% 0, 100% 0, 100% 100%, 49.5% 100%);
     }
     .cookie-wrapper.opened .cookie-left {
-      transform: translate(-34px, 8px) rotate(-18deg);
+      transform: translate(-32px, 8px) rotate(-18deg);
     }
     .cookie-wrapper.opened .cookie-right {
-      transform: translate(34px, 8px) rotate(18deg);
-    }
-
-    .fallback-emoji {
-      font-size: 110px;
-      display: none;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
-      transition: transform 0.5s ease;
-    }
-    .cookie-wrapper.opened .fallback-emoji {
-      transform: scale(1.15);
+      transform: translate(32px, 8px) rotate(18deg);
     }
 
     .hint {
-      margin-top: 20px;
+      margin-top: 16px;
       font-size: 13px;
-      color: rgba(232, 224, 208, 0.65);
-      min-height: 20px;
+      color: rgba(232, 224, 208, 0.75);
       z-index: 5;
+      min-height: 18px;
     }
-
-    .sound-note {
+    .ios-note {
       margin-top: 6px;
       font-size: 11px;
       color: rgba(232, 224, 208, 0.45);
-      min-height: 16px;
       z-index: 5;
-      display: none;
     }
-    .sound-note.visible {
-      display: block;
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      z-index: 15;
     }
 
     .save-btn {
-      margin-top: 16px;
       background: linear-gradient(135deg, #f3d479 0%, #c89d28 100%);
       color: #0a1f1c;
       border: none;
-      padding: 13px 24px;
+      padding: 12px 20px;
       border-radius: 50px;
       font-family: 'Montserrat', sans-serif;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.3px;
       cursor: pointer;
       box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
       display: none;
       align-items: center;
-      gap: 8px;
-      transition: transform 0.15s;
-      z-index: 5;
+      gap: 6px;
+      transition: transform 0.15s ease;
     }
     .save-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
     .save-btn.visible {
       display: inline-flex;
     }
 
-    .particle {
-      position: absolute;
-      font-size: 24px;
-      pointer-events: none;
-      animation: fly 1.3s ease-out forwards;
-      z-index: 15;
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      color: #f8f5ec;
+      padding: 12px 16px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
     }
-    @keyframes fly {
-      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(180deg); opacity: 0; }
+    .reset-btn.visible {
+      display: inline-flex;
     }
 
-    /* Падающий снег */
-    .snow {
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 13, 12, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal-card {
+      background: #0f2b27;
+      border: 1px solid rgba(229, 193, 88, 0.6);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #f3d479;
+      margin-bottom: 14px;
+    }
+    .name-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f5ec;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      outline: none;
+      text-align: center;
+      margin-bottom: 16px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .name-input::placeholder {
+      color: rgba(248, 245, 236, 0.45);
+    }
+    .name-input:focus {
+      border-color: #f3d479;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .modal-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-btn.cancel {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e8e0d0;
+    }
+    .modal-btn.confirm {
+      background: linear-gradient(135deg, #f3d479 0%, #c89d28 100%);
+      color: #0a1f1c;
+    }
+
+    .snow-particle {
       position: absolute;
-      top: -25px;
-      color: #fffaf0;
-      opacity: 0.45;
+      background: radial-gradient(circle, rgba(255, 243, 196, 0.8) 0%, rgba(255, 243, 196, 0) 70%);
+      border-radius: 50%;
       pointer-events: none;
-      animation: snowfall linear infinite;
+      animation: floatUp linear infinite;
       z-index: 1;
     }
-    @keyframes snowfall {
-      0% { transform: translateY(0) rotate(0deg); }
-      100% { transform: translateY(108vh) rotate(360deg); }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.7; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <div class="lang-switch">
-    <button class="lang-btn active" id="btnSah" onclick="setLang('sah')">Сахалыы</button>
-    <button class="lang-btn" id="btnRu" onclick="setLang('ru')">Русский</button>
-  </div>
-
-  <div class="title" id="title">Саҥа дьылынан! 🎄</div>
-  <div class="subtitle" id="subtitle">Бэчиэнньэни баттаан тутан тур (1.5 сөк.)</div>
-
-  <div class="paper" id="paper">
-    Алҕас арыллыбатын диэн бэчиэнньэни тарбаххынан баттаан тутан тур ✨
-  </div>
-
-  <div class="cookie-wrapper" id="cookieBtn">
-    <div class="glow-bg"></div>
-    <svg class="progress-ring" width="180" height="180">
-      <circle
-        class="progress-ring__circle"
-        id="progressCircle"
-        stroke="#e5c158"
-        stroke-width="4"
-        fill="transparent"
-        r="82"
-        cx="90"
-        cy="90"
-      />
-    </svg>
-
-    <div class="cookie-split-box" id="cookieBox">
-      <div class="cookie-half cookie-left" id="cookieLeft"></div>
-      <div class="cookie-half cookie-right" id="cookieRight"></div>
-      <div class="fallback-emoji" id="fallbackEmoji">🥠</div>
+  <div class="top-bar">
+    <div class="left-controls">
+      <button class="name-edit-btn" id="openNameModalBtn">✏️ Ааккын суруй</button>
+      <button class="sound-btn" id="soundToggleBtn" title="Звук / Тыас">🔊</button>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="sah">Саха</button>
+      <button class="lang-btn" data-lang="ru">Рус</button>
     </div>
   </div>
 
-  <div class="hint" id="hint">Тарбаххынан баттаа...</div>
-  <div class="sound-note" id="soundNote">🔇 Тыаһа суох буоллаҕына, iPhone «Без звука» режимин араар</div>
+  <div class="title" id="mainTitle">Саҥа дьылынан! ✨</div>
+  <div class="subtitle" id="subTitle">Саҥа дьыллааҕы биттэнии бирээнньигэ</div>
 
-  <button class="save-btn" id="saveBtn" onclick="downloadStoryImage()">
-    📸 <span id="saveBtnText">Сториска хаартыска оҥор</span>
-  </button>
+  <div class="paper" id="paperText">
+    Бирээнньиги баттаан тутан алдьат...
+  </div>
+
+  <div class="cookie-wrapper" id="cookieWrapper">
+    <div class="glow-bg"></div>
+    <svg class="progress-ring" width="170" height="170">
+      <circle
+        class="progress-ring__circle"
+        stroke="#f3d479"
+        stroke-width="4"
+        fill="transparent"
+        r="77"
+        cx="85"
+        cy="85"
+      />
+    </svg>
+    <div class="cookie-split-box" id="cookieBox">
+      <div class="cookie-half cookie-left" id="cookieLeft"></div>
+      <div class="cookie-half cookie-right" id="cookieRight"></div>
+    </div>
+  </div>
+
+  <div class="hint" id="hintText">Тарбаххынан баттаан тутан тур (1.2 сөк.)</div>
+  <div class="ios-note" id="iosNote">Аптаах биттэнии саҥа сылга угуйуо</div>
+
+  <div class="actions-row">
+    <button class="save-btn" id="saveCardBtn">📥 Открытканы хачайдаа</button>
+    <button class="reset-btn" id="resetBtn" title="Хаттаан тал">🔄</button>
+  </div>
+
+  <div class="modal-overlay" id="nameModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">Ааккын киллэр</div>
+      <input type="text" class="name-input" id="nameInput" placeholder="Холобур: Айаал" maxlength="24">
+      <div class="modal-buttons">
+        <button class="modal-btn cancel" id="cancelNameBtn">Төнүн</button>
+        <button class="modal-btn confirm" id="saveNameBtn">Бигэргэт</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="cardCanvas" width="1080" height="1080" style="display:none;"></canvas>
 
   <script>
-    const predictions = [
-      {
-        sah: "Саҥа 2027 сыл эйиэхэ улахан ситиһиини уонна үгүс үөрүүнү аҕалыа!",
-        ru: "Новый 2027 год принесёт тебе большие победы и много светлой радости!"
-      },
-      {
-        sah: "Эн санаабыт ыра санааҥ хайаан да туолуо — бэйэҕэр эрэн!",
-        ru: "Твоя самая заветная мечта обязательно сбудется — верь в себя!"
-      },
-      {
-        sah: "Бу сыл дьиэ кэргэҥҥэр эйэни, уйгуну-быйаҥы уонна дьолу тосхойуо!",
-        ru: "Этот год подарит твоему дому мир, благополучие и настоящее счастье!"
-      },
-      {
-        sah: "Күүтүллүбэтэх үтүө сонун уонна саҥа кыахтар ааннарын арыйыахтара!",
-        ru: "Неожиданная добрая новость откроет перед тобой двери новых возможностей!"
-      },
-      {
-        sah: "Доруобуйаҥ чэгиэн буолуо, сүрэҕиҥ куруук сылаас тапталынан туолуо!",
-        ru: "Здоровье будет крепким, а сердце всегда будет согрето тёплой любовью!"
-      },
-      {
-        sah: "Үлэҕэр-хамнаскар үрдүк ситиһии, баай-талым олох күүтэр!",
-        ru: "В делах и работе тебя ждёт громкий успех и финансовое процветание!"
-      },
-      {
-        sah: "Кэрэ айаннар, саҥа арыйыылар уонна умнуллубат түгэннэр эйигин күүтэллэр!",
-        ru: "Яркие путешествия, новые открытия и незабываемые встречи уже на пороге!"
-      },
-      {
-        sah: "Аттыгар куруук эрэллээх доҕоттор уонна истиҥ дьон баар буолуохтара!",
-        ru: "Рядом всегда будут верные друзья и искренние, любящие люди!"
-      },
-      {
-        sah: "Саҥа саҕалааһыннарыҥ барыта табыллан, үтүө түмүктэри аҕалыахтара!",
-        ru: "Все твои новые начинания сложатся легко и принесут щедрые плоды!"
-      },
-      {
-        sah: "Бу сыл олоххор саамай чаҕылхай уонна дьоллоох кэмнэртэн биирдэстэрэ буолуо!",
-        ru: "Этот год станет одним из самых ярких и счастливых периодов в твоей жизни!"
+    // Встроенная векторная графика печенья фортуны
+    const cookieSVG = `
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cookieBase" cx="42%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffe09e"/>
+            <stop offset="45%" stop-color="#e8a848"/>
+            <stop offset="85%" stop-color="#b56c1c"/>
+            <stop offset="100%" stop-color="#7d4309"/>
+          </radialGradient>
+          <linearGradient id="foldShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5c2d04" stop-opacity="0.75"/>
+            <stop offset="50%" stop-color="#8a4b0e" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#3d1c02" stop-opacity="0.85"/>
+          </linearGradient>
+          <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff4d4" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#e8a848" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 32 135 C 12 105, 22 45, 72 28 C 92 21, 108 21, 128 28 C 178 45, 188 105, 168 135 C 155 155, 130 158, 100 132 C 70 158, 45 155, 32 135 Z" fill="url(#cookieBase)" stroke="#8c4c0e" stroke-width="2"/>
+        <path d="M 38 132 C 58 115, 82 105, 100 132 C 118 105, 142 115, 162 132 C 145 150, 122 148, 100 128 C 78 148, 55 150, 38 132 Z" fill="url(#foldShadow)"/>
+        <path d="M 100 24 C 95 55, 95 95, 100 130" stroke="#6e3606" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+        <path d="M 38 92 C 36 62, 56 36, 86 30" stroke="url(#rimHighlight)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M 162 92 C 164 62, 144 36, 114 30" stroke="url(#rimHighlight)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="62" cy="74" r="1.8" fill="#9e5612" opacity="0.45"/>
+        <circle cx="74" cy="88" r="1.4" fill="#9e5612" opacity="0.4"/>
+        <circle cx="52" cy="96" r="2" fill="#9e5612" opacity="0.35"/>
+        <circle cx="138" cy="74" r="1.8" fill="#9e5612" opacity="0.45"/>
+        <circle cx="126" cy="88" r="1.4" fill="#9e5612" opacity="0.4"/>
+        <circle cx="148" cy="96" r="2" fill="#9e5612" opacity="0.35"/>
+      </svg>
+    `;
+
+    document.getElementById('cookieLeft').innerHTML = cookieSVG;
+    document.getElementById('cookieRight').innerHTML = cookieSVG;
+
+    // Встроенный звуковой движок (Web Audio API — работает без внешних mp3 файлов)
+    let audioCtx = null;
+    let isMuted = localStorage.getItem('ny_muted') === 'true';
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
       }
-    ];
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Короткий звук потрескивания при удержании
+    function playTickSound(progressRatio) {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(180 + progressRatio * 260, now);
+      osc.frequency.exponentialRampToValueAtTime(90, now + 0.045);
+
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+
+    // Реалистичный хруст печенья + волшебный новогодний перезвон
+    function playCrackAndChime() {
+      if (isMuted) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+
+      // 1. Хруст разламывания печеньки (фильтрованный белый шум с импульсами)
+      const bufferSize = audioCtx.sampleRate * 0.28;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        // Создаем зернистую текстуру хруста
+        const env = Math.pow(1 - i / bufferSize, 1.8);
+        const grain = Math.random() > 0.35 ? (Math.random() * 2 - 1) : 0;
+        data[i] = grain * env;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400, now);
+      filter.Q.setValueAtTime(1.2, now);
+
+      const crunchGain = audioCtx.createGain();
+      crunchGain.gain.setValueAtTime(0.55, now);
+      crunchGain.gain.exponentialRampToValueAtTime(0.01, now + 0.27);
+
+      noise.connect(filter);
+      filter.connect(crunchGain);
+      crunchGain.connect(audioCtx.destination);
+      noise.start(now);
+
+      // 2. Волшебный золотой перезвон колокольчиков (арпеджио)
+      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
+      notes.forEach((freq, idx) => {
+        const startTime = now + 0.08 + idx * 0.075;
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        noteGain.gain.setValueAtTime(0.001, startTime);
+        noteGain.gain.linearRampToValueAtTime(0.14, startTime + 0.02);
+        noteGain.gain.exponentialRampToValueAtTime(0.0008, startTime + 1.1);
+
+        osc.connect(noteGain);
+        noteGain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 1.15);
+      });
+    }
 
     const i18n = {
       sah: {
-        titleDefault: "Саҥа дьылынан! 🎄",
-        titleWithName: "{name}, Саҥа дьылынан! 🎄",
-        subtitle: "Бэчиэнньэни баттаан тутан тур (1.5 сөк.)",
-        subtitleOpened: "Эн 2027 сыллааҕы билгэҥ арылынна ✨",
-        paperPlaceholder: "Алҕас арыллыбатын диэн бэчиэнньэни тарбаххынан баттаан тутан тур ✨",
-        hintIdle: "Тарбаххынан баттаа...",
-        hintHolding: "Тутан тур... Өссө кыра хаалла ✨",
-        hintOpened: "Тыаһын истэргэ бэчиэнньэни өссө төгүл баттаа 🎶",
-        soundNote: "🔇 Тыаһа иһиллибэт буоллаҕына, iPhone «Без звука» тумблерын араар",
-        saveBtn: "Сториска хаартыска оҥор",
-        storyTopDefault: "САҤА 2027 ДЬЫЛЫНАН!",
-        storyTopWithName: "{name}, САҤА 2027 ДЬЫЛЫНАН!",
-        storySub: "Эн алгыстаах билгэҥ ✨"
+        editNameDefault: "✏️ Ааккын суруй",
+        title: "Саҥа дьылынан! ✨",
+        subtitle: "Саҥа дьыллааҕы биттэнии бирээнньигэ",
+        placeholderPaper: "Бирээнньиги баттаан тутан алдьат...",
+        hintHold: "Тарбаххынан баттаан тутан тур (1.2 сөк.)",
+        hintOpened: "Саҥа дьылга баҕа санааҥ туоллун!",
+        iosNote: "Аптаах биттэнии саҥа сылга угуйуо",
+        saveBtn: "📥 Открытканы хачайдаа",
+        modalTitle: "Ааккын киллэр",
+        inputPlaceholder: "Холобур: Айаал",
+        cancelBtn: "Төнүн",
+        confirmBtn: "Бигэргэт",
+        cardFooter: "Саҥа дьылынан! 🎄 Аптаах биттэнии"
       },
       ru: {
-        titleDefault: "С Новым годом! 🎄",
-        titleWithName: "{name}, с Новым годом! 🎄",
-        subtitle: "Нажми и удерживай печенье (1.5 сек.)",
-        subtitleOpened: "Твоё предсказание на 2027 год открыто ✨",
-        paperPlaceholder: "Чтобы случайно не открыть, нажми и удерживай печенье пальцем ✨",
-        hintIdle: "Нажми и удерживай...",
-        hintHolding: "Держи... Ещё чуть-чуть ✨",
-        hintOpened: "Нажми на печенье ещё раз, чтобы услышать мелодию 🎶",
-        soundNote: "🔇 Если звука нет, выключите бесшумный режим (рычажок сбоку iPhone)",
-        saveBtn: "Создать картинку для сторис",
-        storyTopDefault: "С НОВЫМ 2027 ГОДОМ!",
-        storyTopWithName: "{name}, С НОВЫМ 2027 ГОДОМ!",
-        storySub: "Твоё новогоднее предсказание ✨"
+        editNameDefault: "✏️ Ввести имя",
+        title: "С Новым годом! ✨",
+        subtitle: "Новогоднее печенье с предсказанием",
+        placeholderPaper: "Зажми и удерживай печенье, чтобы разломить...",
+        hintHold: "Нажми и удерживай пальцем (1.2 сек.)",
+        hintOpened: "Пусть загаданное обязательно сбудется!",
+        iosNote: "Волшебное предсказание на наступающий год",
+        saveBtn: "📥 Сохранить открытку",
+        modalTitle: "Как тебя зовут?",
+        inputPlaceholder: "Например: Алина",
+        cancelBtn: "Отмена",
+        confirmBtn: "Сохранить",
+        cardFooter: "С Новым годом! 🎄 Волшебное предсказание"
       }
     };
 
-    const STORAGE_KEY = "ny_cookie_prediction_2027_v1";
-    const COOKIE_NAME = "ny_cookie_idx_2027";
-    const CIRCUMFERENCE = 515;
+    const predictions = {
+      sah: [
+        "Бу сыл эйиэхэ улахан ситиһиини уонна үтүө уларыйыылары аҕалыа!",
+        "Сотору кэминэн олоххун тупсарар соһуччу үөрүүлээх сонуну истиэҥ.",
+        "Саҥа дьылга саҕалаабыт дьыалаҥ барыта табыллан, үгүс үбү-харчыны аҕалыа.",
+        "Ыраах айан уонна умнуллубат кэрэ түгэннэр эйигин күүтэллэр!",
+        "Сүрэххэр иитиэхтии сылдьар саамай улахан баҕа санааҥ быйыл туолуо.",
+        "Дьиэ кэргэҥҥэр ил-эйэ, таптал уонна дьол уйаланыаҕа.",
+        "Күүппэтэх өттүгүттэн улахан өйөбүл уонна саҥа кыахтар арыллыахтара.",
+        "Доруобуйаҥ чэгиэн, санааҥ күүстээх буолан үрдүк чыпчааллары дабайыаҥ!"
+      ],
+      ru: [
+        "Этот год принесёт тебе громкий успех и вдохновляющие перемены!",
+        "Совсем скоро ты получишь неожиданную новость, которая изменит всё к лучшему.",
+        "Все проекты, начатые в новом году, принесут стабильный достаток и радость.",
+        "Тебя ждёт незабываемое путешествие и яркие встречи с близкими по духу людьми!",
+        "Самая заветная мечта, которую ты хранишь в сердце, исполнится в этом году.",
+        "В твоём доме всегда будут царить уют, гармония и искренняя любовь.",
+        "Откроются новые возможности там, где ты их даже не ожидал увидеть.",
+        "Крепкое здоровье и внутренняя энергия помогут покорить любые вершины!"
+      ]
+    };
 
-    let currentLang = "sah";
-    let recipientName = "";
-    let savedIndex = null;
+    let currentLang = localStorage.getItem('ny_lang') || 'sah';
+    let userName = localStorage.getItem('ny_username') || '';
     let isOpened = false;
-    let holdTimer = null;
-    let holdStartTime = 0;
-    const HOLD_DURATION = 1500;
+    let currentPredictionIndex = null;
 
-    // 2. Безопасное чтение ?name= из URL
-    function extractRecipientName() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const raw = params.get("name");
-        if (!raw) return "";
-        // URLSearchParams уже декодирует, но на случай двойного кодирования пробуем безопасно
-        let decoded = raw;
-        try {
-          decoded = decodeURIComponent(raw);
-        } catch (e) {
-          decoded = raw;
-        }
-        // Очищаем управляющие символы и ограничиваем длину
-        const clean = decoded.replace(/[ -<>]/g, "").trim();
-        return clean.slice(0, 32);
-      } catch (e) {
-        return "";
-      }
+    const langBtns = document.querySelectorAll('.lang-btn');
+    const openNameModalBtn = document.getElementById('openNameModalBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const mainTitle = document.getElementById('mainTitle');
+    const subTitle = document.getElementById('subTitle');
+    const paperText = document.getElementById('paperText');
+    const hintText = document.getElementById('hintText');
+    const iosNote = document.getElementById('iosNote');
+    const saveCardBtn = document.getElementById('saveCardBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    const cookieWrapper = document.getElementById('cookieWrapper');
+    const circle = document.querySelector('.progress-ring__circle');
+    const radius = circle.r.baseVal.value;
+    const circumference = radius * 2 * Math.PI;
+    circle.style.strokeDasharray = `${circumference} ${circumference}`;
+    circle.style.strokeDashoffset = circumference;
+
+    const nameModal = document.getElementById('nameModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const nameInput = document.getElementById('nameInput');
+    const cancelNameBtn = document.getElementById('cancelNameBtn');
+    const saveNameBtn = document.getElementById('saveNameBtn');
+
+    function updateSoundButton() {
+      soundToggleBtn.textContent = isMuted ? '🔇' : '🔊';
+      soundToggleBtn.classList.toggle('muted', isMuted);
     }
 
-    // 3. Двойное сохранение (localStorage + document.cookie на 365 дней)
-    function setCookie(name, value, days) {
-      try {
-        const date = new Date();
-        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-        const expires = "expires=" + date.toUTCString();
-        document.cookie = name + "=" + encodeURIComponent(String(value)) + ";" + expires + ";path=/;SameSite=Lax";
-      } catch (e) {}
-    }
+    soundToggleBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      localStorage.setItem('ny_muted', isMuted);
+      updateSoundButton();
+      if (!isMuted) playTickSound(0.8);
+    });
 
-    function getCookie(name) {
-      try {
-        const nameEQ = name + "=";
-        const ca = document.cookie.split(";");
-        for (let i = 0; i < ca.length; i++) {
-          let c = ca[i].trim();
-          if (c.indexOf(nameEQ) === 0) {
-            return decodeURIComponent(c.substring(nameEQ.length));
-          }
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function savePredictionIndex(idx) {
-      savedIndex = idx;
-      try {
-        localStorage.setItem(STORAGE_KEY, String(idx));
-      } catch (e) {}
-      setCookie(COOKIE_NAME, idx, 365);
-    }
-
-    function loadPredictionIndex() {
-      let val = null;
-      try {
-        val = localStorage.getItem(STORAGE_KEY);
-      } catch (e) {}
-      if (val === null || val === "") {
-        val = getCookie(COOKIE_NAME);
-      }
-      if (val !== null && val !== "") {
-        const num = parseInt(val, 10);
-        if (!Number.isNaN(num) && num >= 0 && num < predictions.length) {
-          // Синхронизируем оба хранилища, если одно было пустым
-          savePredictionIndex(num);
-          return num;
-        }
-      }
-      return null;
-    }
-
-    // 1 и 4. Звук для iPhone (синхронная разблокировка AudioContext при касании)
-    let audioCtx = null;
-
-    function unlockAudioContext() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-        // Проигрываем бесшумный буфер на 0.01 сек в синхронном потоке касания
-        const buffer = audioCtx.createBuffer(1, Math.max(1, Math.floor(audioCtx.sampleRate * 0.01)), audioCtx.sampleRate);
-        const source = audioCtx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(audioCtx.destination);
-        if (source.start) {
-          source.start(0);
-        } else if (source.noteOn) {
-          source.noteOn(0);
-        }
-      } catch (e) {}
-    }
-
-    function playChime() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-
-        const now = audioCtx.currentTime;
-        // Праздничный перезвон (C5, E5, G5, B5, C6)
-        const notes = [523.25, 659.25, 783.99, 987.77, 1046.50];
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-
-          gain.gain.setValueAtTime(0.0001, now + idx * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.11 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.75);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
-          osc.start(now + idx * 0.11);
-          osc.stop(now + idx * 0.11 + 0.8);
-        });
-      } catch (e) {}
-    }
-
-    // Проверка загрузки cookie.png (если файла нет рядом, показываем эмодзи 🥠)
-    function checkCookieImage() {
-      const img = new Image();
-      img.onload = function() {
-        document.getElementById("cookieLeft").style.display = "block";
-        document.getElementById("cookieRight").style.display = "block";
-        document.getElementById("fallbackEmoji").style.display = "none";
-      };
-      img.onerror = function() {
-        document.getElementById("cookieLeft").style.display = "none";
-        document.getElementById("cookieRight").style.display = "none";
-        document.getElementById("fallbackEmoji").style.display = "block";
-      };
-      img.src = "cookie.png";
-    }
-
-    function updateTexts() {
+    function updateUI() {
       const t = i18n[currentLang];
-      const titleEl = document.getElementById("title");
-      const subtitleEl = document.getElementById("subtitle");
-      const paperEl = document.getElementById("paper");
-      const hintEl = document.getElementById("hint");
-      const soundNoteEl = document.getElementById("soundNote");
-      const saveBtnTextEl = document.getElementById("saveBtnText");
+      langBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
 
-      if (recipientName) {
-        titleEl.textContent = t.titleWithName.replace("{name}", recipientName);
+      openNameModalBtn.textContent = userName ? `👤 ${userName}` : t.editNameDefault;
+      mainTitle.textContent = t.title;
+      subTitle.textContent = t.subtitle;
+      iosNote.textContent = t.iosNote;
+      saveCardBtn.textContent = t.saveBtn;
+      modalTitle.textContent = t.modalTitle;
+      nameInput.placeholder = t.inputPlaceholder;
+      cancelNameBtn.textContent = t.cancelBtn;
+      saveNameBtn.textContent = t.confirmBtn;
+
+      if (!isOpened) {
+        paperText.textContent = t.placeholderPaper;
+        hintText.textContent = t.hintHold;
       } else {
-        titleEl.textContent = t.titleDefault;
-      }
-
-      saveBtnTextEl.textContent = t.saveBtn;
-      soundNoteEl.textContent = t.soundNote;
-
-      if (isOpened && savedIndex !== null) {
-        subtitleEl.textContent = t.subtitleOpened;
-        paperEl.textContent = predictions[savedIndex][currentLang];
-        hintEl.textContent = t.hintOpened;
-      } else {
-        subtitleEl.textContent = t.subtitle;
-        paperEl.textContent = t.paperPlaceholder;
-        hintEl.textContent = t.hintIdle;
+        hintText.textContent = t.hintOpened;
+        renderPrediction();
       }
     }
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.getElementById("btnSah").classList.toggle("active", lang === "sah");
-      document.getElementById("btnRu").classList.toggle("active", lang === "ru");
-      document.documentElement.lang = lang;
-      updateTexts();
+    function getFormattedPrediction() {
+      if (currentPredictionIndex === null) return "";
+      const rawText = predictions[currentLang][currentPredictionIndex];
+      return userName ? `${userName}, ${rawText.charAt(0).toLowerCase() + rawText.slice(1)}` : rawText;
     }
 
-    function spawnParticles() {
-      const wrapper = document.getElementById("cookieBtn");
-      const rect = wrapper.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const icons = ["✨", "🎄", "⭐", "❄️", "🎉"];
-
-      for (let i = 0; i < 18; i++) {
-        const el = document.createElement("div");
-        el.className = "particle";
-        el.textContent = icons[Math.floor(Math.random() * icons.length)];
-        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
-        const dist = 80 + Math.random() * 110;
-        el.style.left = centerX - 12 + "px";
-        el.style.top = centerY - 12 + "px";
-        el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-        el.style.setProperty("--dy", Math.sin(angle) * dist - 20 + "px");
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1350);
-      }
+    function renderPrediction() {
+      paperText.textContent = getFormattedPrediction();
     }
 
-    function openCookie(idx, withEffects) {
-      isOpened = true;
-      savePredictionIndex(idx);
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem('ny_lang', currentLang);
+        updateUI();
+      });
+    });
 
-      const wrapper = document.getElementById("cookieBtn");
-      const paper = document.getElementById("paper");
-      const circle = document.getElementById("progressCircle");
-      const saveBtn = document.getElementById("saveBtn");
-      const soundNote = document.getElementById("soundNote");
+    let holdTimer = null;
+    let progress = 0;
+    const holdDuration = 1200;
+    let startTime = null;
+    let lastTickStep = 0;
 
-      wrapper.classList.remove("holding");
-      wrapper.classList.add("opened");
-      paper.classList.add("open");
-      circle.style.strokeDashoffset = 0;
-      saveBtn.classList.add("visible");
-      soundNote.classList.add("visible");
-
-      updateTexts();
-
-      if (withEffects) {
-        playChime();
-        spawnParticles();
-        if (navigator.vibrate) {
-          try { navigator.vibrate([40, 30, 80]); } catch (e) {}
-        }
-      }
+    function setProgress(percent) {
+      const offset = circumference - (percent / 100) * circumference;
+      circle.style.strokeDashoffset = offset;
     }
 
     function startHold(e) {
-      if (e.type === "touchstart") {
-        e.preventDefault();
-      }
+      if (isOpened) return;
+      if (e.cancelable) e.preventDefault();
+      initAudio();
+      cookieWrapper.classList.add('holding');
+      startTime = performance.now();
+      lastTickStep = 0;
 
-      // Обязательно разблокируем AudioContext при каждом касании
-      unlockAudioContext();
+      function animate(now) {
+        if (!startTime || isOpened) return;
+        const elapsed = now - startTime;
+        progress = Math.min((elapsed / holdDuration) * 100, 100);
+        setProgress(progress);
 
-      // Если уже открыто — при повторном тапе проигрываем мелодию и искорки (п. 4 ТЗ)
-      if (isOpened) {
-        playChime();
-        spawnParticles();
-        return;
-      }
-
-      if (holdTimer) return;
-
-      const wrapper = document.getElementById("cookieBtn");
-      const circle = document.getElementById("progressCircle");
-      const hintEl = document.getElementById("hint");
-
-      wrapper.classList.add("holding");
-      hintEl.textContent = i18n[currentLang].hintHolding;
-      holdStartTime = performance.now();
-
-      holdTimer = setInterval(() => {
-        const elapsed = performance.now() - holdStartTime;
-        const progress = Math.min(elapsed / HOLD_DURATION, 1);
-        circle.style.strokeDashoffset = CIRCUMFERENCE * (1 - progress);
-
-        if (progress >= 1) {
-          clearInterval(holdTimer);
-          holdTimer = null;
-          const randomIndex = Math.floor(Math.random() * predictions.length);
-          openCookie(randomIndex, true);
+        const currentStep = Math.floor(progress / 16);
+        if (currentStep > lastTickStep && progress < 100) {
+          lastTickStep = currentStep;
+          playTickSound(progress / 100);
         }
-      }, 16);
+
+        if (progress < 100) {
+          holdTimer = requestAnimationFrame(animate);
+        } else {
+          openCookie();
+        }
+      }
+      holdTimer = requestAnimationFrame(animate);
     }
 
     function cancelHold() {
       if (isOpened) return;
-      if (holdTimer) {
-        clearInterval(holdTimer);
-        holdTimer = null;
-      }
-      const wrapper = document.getElementById("cookieBtn");
-      const circle = document.getElementById("progressCircle");
-      const hintEl = document.getElementById("hint");
-
-      wrapper.classList.remove("holding");
-      circle.style.strokeDashoffset = CIRCUMFERENCE;
-      hintEl.textContent = i18n[currentLang].hintIdle;
+      cookieWrapper.classList.remove('holding');
+      startTime = null;
+      if (holdTimer) cancelAnimationFrame(holdTimer);
+      progress = 0;
+      setProgress(0);
     }
 
-    // Генерация картинки для сторис (1080x1920) с именем получателя
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = text.split(" ");
-      let line = "";
+    function openCookie() {
+      isOpened = true;
+      cookieWrapper.classList.remove('holding');
+      cookieWrapper.classList.add('opened');
+      paperText.classList.add('open');
+
+      playCrackAndChime();
+
+      if (navigator.vibrate) {
+        navigator.vibrate([40, 30, 80]);
+      }
+
+      const listLength = predictions[currentLang].length;
+      currentPredictionIndex = Math.floor(Math.random() * listLength);
+
+      updateUI();
+      saveCardBtn.classList.add('visible');
+      resetBtn.classList.add('visible');
+    }
+
+    resetBtn.addEventListener('click', () => {
+      isOpened = false;
+      currentPredictionIndex = null;
+      cookieWrapper.classList.remove('opened');
+      paperText.classList.remove('open');
+      saveCardBtn.classList.remove('visible');
+      resetBtn.classList.remove('visible');
+      setProgress(0);
+      updateUI();
+    });
+
+    cookieWrapper.addEventListener('mousedown', startHold);
+    window.addEventListener('mouseup', cancelHold);
+    cookieWrapper.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('touchend', cancelHold);
+    window.addEventListener('touchcancel', cancelHold);
+
+    openNameModalBtn.addEventListener('click', () => {
+      nameInput.value = userName;
+      nameModal.classList.add('show');
+      setTimeout(() => nameInput.focus(), 100);
+    });
+
+    cancelNameBtn.addEventListener('click', () => {
+      nameModal.classList.remove('show');
+    });
+
+    saveNameBtn.addEventListener('click', () => {
+      userName = nameInput.value.trim();
+      localStorage.setItem('ny_username', userName);
+      nameModal.classList.remove('show');
+      updateUI();
+    });
+
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveNameBtn.click();
+    });
+
+    saveCardBtn.addEventListener('click', () => {
+      const canvas = document.getElementById('cardCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const bgGrad = ctx.createRadialGradient(w / 2, h * 0.25, 80, w / 2, h / 2, w * 0.8);
+      bgGrad.addColorStop(0, '#16423c');
+      bgGrad.addColorStop(0.6, '#0a1f1c');
+      bgGrad.addColorStop(1, '#040d0c');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(50, 50, w - 100, h - 100);
+
+      ctx.strokeStyle = 'rgba(229, 193, 88, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(70, 70, w - 140, h - 140);
+
+      ctx.fillStyle = '#f3d479';
+      ctx.font = 'bold 64px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(i18n[currentLang].title, w / 2, 210);
+
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 140, 255);
+      ctx.lineTo(w / 2 + 140, 255);
+      ctx.strokeStyle = 'rgba(243, 212, 121, 0.5)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const text = getFormattedPrediction();
+      ctx.fillStyle = '#fffaf0';
+      ctx.font = '600 50px Georgia, serif';
+      wrapText(ctx, text, w / 2, 460, w - 220, 72);
+
+      ctx.fillStyle = 'rgba(232, 224, 208, 0.65)';
+      ctx.font = '500 32px sans-serif';
+      ctx.fillText(i18n[currentLang].cardFooter, w / 2, h - 130);
+
+      const link = document.createElement('a');
+      link.download = 'new-year-prediction.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
       const lines = [];
+
       for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + " ";
+        const testLine = line + words[n] + ' ';
         const metrics = ctx.measureText(testLine);
         if (metrics.width > maxWidth && n > 0) {
           lines.push(line.trim());
-          line = words[n] + " ";
+          line = words[n] + ' ';
         } else {
           line = testLine;
         }
       }
       lines.push(line.trim());
 
-      const totalHeight = lines.length * lineHeight;
-      let startY = y - totalHeight / 2 + lineHeight / 2;
-      lines.forEach((l) => {
-        ctx.fillText(l, x, startY);
-        startY += lineHeight;
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((l, i) => {
+        ctx.fillText(l, x, startY + i * lineHeight);
       });
     }
 
-    function downloadStoryImage() {
-      if (savedIndex === null) return;
-      const canvas = document.createElement("canvas");
-      canvas.width = 1080;
-      canvas.height = 1920;
-      const ctx = canvas.getContext("2d");
-
-      // Фон
-      const grad = ctx.createRadialGradient(540, 420, 80, 540, 960, 1300);
-      grad.addColorStop(0, "#16423c");
-      grad.addColorStop(0.55, "#0a1f1c");
-      grad.addColorStop(1, "#040d0c");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
-
-      // Золотая рамка
-      ctx.strokeStyle = "rgba(229, 193, 88, 0.55)";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(56, 56, 968, 1808);
-
-      // Снежинки на фоне
-      ctx.fillStyle = "rgba(255, 250, 240, 0.25)";
-      ctx.font = "36px sans-serif";
-      for (let i = 0; i < 30; i++) {
-        const sx = 90 + ((i * 197) % 900);
-        const sy = 100 + ((i * 313) % 1720);
-        ctx.fillText("❄", sx, sy);
-      }
-
-      const t = i18n[currentLang];
-      const topText = recipientName
-        ? t.storyTopWithName.replace("{name}", recipientName)
-        : t.storyTopDefault;
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#e5c158";
-      ctx.font = "bold 46px Georgia, serif";
-      wrapCanvasText(ctx, topText, 540, 340, 880, 58);
-
-      ctx.fillStyle = "rgba(248, 245, 236, 0.78)";
-      ctx.font = "34px sans-serif";
-      ctx.fillText(t.storySub, 540, 460);
-
-      // Карточка предсказания
-      ctx.fillStyle = "rgba(255, 250, 240, 0.1)";
-      ctx.strokeStyle = "rgba(229, 193, 88, 0.85)";
-      ctx.lineWidth = 3;
-      const cardX = 110, cardY = 620, cardW = 860, cardH = 580, r = 44;
-      ctx.beginPath();
-      ctx.moveTo(cardX + r, cardY);
-      ctx.lineTo(cardX + cardW - r, cardY);
-      ctx.quadraticCurveTo(cardX + cardW, cardY, cardX + cardW, cardY + r);
-      ctx.lineTo(cardX + cardW, cardY + cardH - r);
-      ctx.quadraticCurveTo(cardX + cardW, cardY + cardH, cardX + cardW - r, cardY + cardH);
-      ctx.lineTo(cardX + r, cardY + cardH);
-      ctx.quadraticCurveTo(cardX, cardY + cardH, cardX, cardY + cardH - r);
-      ctx.lineTo(cardX, cardY + r);
-      ctx.quadraticCurveTo(cardX, cardY, cardX + r, cardY);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Текст предсказания
-      ctx.fillStyle = "#fffaf0";
-      ctx.font = "bold 54px Georgia, serif";
-      wrapCanvasText(ctx, predictions[savedIndex][currentLang], 540, 910, 760, 72);
-
-      // Эмодзи снизу
-      ctx.font = "130px sans-serif";
-      ctx.fillText("🥠✨", 540, 1420);
-
-      // Скачивание
-      const link = document.createElement("a");
-      link.download = "ny-prediction-2027.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    }
-
-    function createSnow() {
-      for (let i = 0; i < 24; i++) {
-        const snow = document.createElement("div");
-        snow.className = "snow";
-        snow.textContent = "❄";
-        snow.style.left = Math.random() * 100 + "vw";
-        snow.style.fontSize = 10 + Math.random() * 14 + "px";
-        snow.style.animationDuration = 6 + Math.random() * 8 + "s";
-        snow.style.animationDelay = -Math.random() * 10 + "s";
-        document.body.appendChild(snow);
+    function createParticles() {
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'snow-particle';
+        const size = Math.random() * 6 + 3;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.animationDuration = `${Math.random() * 8 + 7}s`;
+        p.style.animationDelay = `${Math.random() * 5}s`;
+        document.body.appendChild(p);
       }
     }
 
-    // Инициализация
-    recipientName = extractRecipientName();
-    checkCookieImage();
-    createSnow();
-
-    const cookieBtn = document.getElementById("cookieBtn");
-    cookieBtn.addEventListener("mousedown", startHold);
-    cookieBtn.addEventListener("touchstart", startHold, { passive: false });
-    window.addEventListener("mouseup", cancelHold);
-    window.addEventListener("touchend", cancelHold);
-    window.addEventListener("touchcancel", cancelHold);
-
-    const existingIdx = loadPredictionIndex();
-    if (existingIdx !== null) {
-      openCookie(existingIdx, false);
-    } else {
-      updateTexts();
-    }
+    createParticles();
+    updateSoundButton();
+    updateUI();
   </script>
 </body>
 </html>
