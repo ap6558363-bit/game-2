@@ -1,1213 +1,1091 @@
 <!DOCTYPE html>
 <html lang="sah">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Саҥа дьылынан! • С Новым годом! 🎄</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-    body {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 20%, #174942 0%, #091e1b 55%, #030b0a 100%);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      text-align: center;
-      padding: 60px 24px calc(24px + env(safe-area-inset-bottom));
-      color: #f8f5ec;
-      position: relative;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Саҥа дьылынан! • С Новым годом! 🎄</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
 
-    .gold-frame {
-      position: fixed;
-      inset: 8px;
-      border: 1px solid rgba(229, 193, 88, 0.28);
-      border-radius: 18px;
-      pointer-events: none;
-      z-index: 50;
-    }
-    .gold-frame::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border: 1px solid rgba(229, 193, 88, 0.14);
-      border-radius: 15px;
-    }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: manipulation;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at 50% 20%, #241838 0%, #110b1d 55%, #07040d 100%);
+            color: #ffffff;
+        }
 
-    .top-bar {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      right: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      z-index: 65;
-    }
-    .top-left-group {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      min-width: 0;
-    }
-    .sound-btn {
-      flex-shrink: 0;
-      background: rgba(15, 43, 39, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #f8f5ec;
-      font-size: 13px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-    }
-    .name-edit-btn {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      max-width: 145px;
-      background: rgba(15, 43, 39, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #f8f5ec;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 25px;
-      cursor: pointer;
-    }
-    .name-edit-btn.visible {
-      display: inline-flex;
-    }
-    .gold-pencil {
-      flex-shrink: 0;
-      stroke: #e5c158;
-    }
-    .name-btn-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-    .lang-switch {
-      flex-shrink: 0;
-      display: flex;
-      background: rgba(15, 43, 39, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 30px;
-      padding: 2px;
-    }
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: rgba(248, 245, 236, 0.72);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 25px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .lang-btn.active {
-      background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
-      color: #0a1f1c;
-    }
+        .top-bar {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+        }
 
-    /* ЭКРАН 1: 3D-КОНВЕРТ */
-    .envelope-screen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 30%, #194b44 0%, #091c19 65%, #030b0a 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 40;
-      perspective: 1000px;
-      transition: opacity 0.6s ease 0.7s;
-      will-change: opacity;
-    }
-    .envelope-screen.opening {
-      opacity: 0;
-      pointer-events: none;
-    }
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s ease, background 0.2s;
+        }
 
-    .envelope-3d {
-      position: relative;
-      width: 100%;
-      max-width: 330px;
-      height: 385px;
-      background: linear-gradient(145deg, #133c36 0%, #0a221e 100%);
-      border: 1.5px solid rgba(229, 193, 88, 0.65);
-      border-radius: 22px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(229, 193, 88, 0.08);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding: 22px 20px;
-    }
+        .icon-btn:active {
+            transform: scale(0.95);
+        }
 
-    .env-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 155px;
-      background: linear-gradient(180deg, #1d584f 0%, #0f322d 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      transform-origin: top center;
-      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-      will-change: transform;
-      z-index: 4;
-      border-top: 1px solid rgba(229, 193, 88, 0.75);
-    }
-    .envelope-screen.opening .env-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
+        .lang-switch {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 3px;
+            backdrop-filter: blur(8px);
+        }
 
-    .env-inner-letter {
-      position: absolute;
-      top: 18px;
-      width: 82%;
-      height: 120px;
-      background: linear-gradient(135deg, #fff5cc 0%, #e5c158 100%);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 18px;
-      color: #0a1f1c;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 24px;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.2s ease 0.15s;
-      will-change: transform, opacity;
-      z-index: 2;
-    }
-    .envelope-screen.opening .env-inner-letter {
-      opacity: 1;
-      transform: translateY(-92px) scale(1.06);
-    }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
 
-    .wax-seal-3d {
-      position: absolute;
-      top: 112px;
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #f5d77f 0%, #c99724 65%, #8f650d 100%);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      border: 2.5px solid rgba(255, 243, 196, 0.65);
-      z-index: 5;
-      animation: pulseSeal 2.2s infinite ease-in-out;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-    @keyframes pulseSeal {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-    .envelope-screen.opening .wax-seal-3d {
-      animation: none;
-      transform: scale(1.4);
-      opacity: 0;
-    }
+        .lang-btn.active {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #1a1025;
+        }
 
-    .env-bottom-content {
-      position: relative;
-      z-index: 6;
-      width: 100%;
-      margin-top: 185px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .env-to {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 26px;
-      font-weight: 700;
-      color: #f3d479;
-      margin-bottom: 14px;
-      line-height: 1.2;
-      word-break: break-word;
-    }
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 10;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
 
-    .open-env-btn, .save-btn {
-      position: relative;
-      overflow: hidden;
-    }
-    .open-env-btn::after, .save-btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-      transform: skewX(-25deg);
-      animation: btnShimmer 4s infinite;
-      pointer-events: none;
-    }
-    @keyframes btnShimmer {
-      0% { left: -120%; }
-      35%, 100% { left: 160%; }
-    }
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96);
+        }
 
-    .open-env-btn {
-      width: 100%;
-      background: linear-gradient(135deg, #f5d77f 0%, #c89d28 100%);
-      color: #0a1f1c;
-      border: none;
-      padding: 14px 22px;
-      border-radius: 50px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
-      transition: transform 0.12s;
-    }
-    .open-env-btn:active {
-      transform: scale(0.96);
-    }
+        .envelope-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+        }
 
-    .env-add-name {
-      margin-top: 12px;
-      background: transparent;
-      border: none;
-      color: #e5c158;
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      padding: 4px 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .env-add-name span {
-      text-decoration: underline;
-    }
+        .year-badge {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            margin-bottom: 18px;
+        }
 
-    /* ЭКРАН 2: ОСНОВНОЙ ЭКРАН С ПЕЧЕНЬКОЙ */
-    .title {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 32px;
-      font-weight: 700;
-      margin: 0 0 6px 0;
-      line-height: 1.15;
-      background: linear-gradient(135deg, #fff5cc 0%, #e5c158 50%, #b88a1e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      z-index: 5;
-      cursor: pointer;
-    }
-    .subtitle {
-      font-size: 13px;
-      color: rgba(232, 224, 208, 0.8);
-      margin-bottom: 18px;
-      z-index: 5;
-    }
-    .paper {
-      position: relative;
-      overflow: hidden;
-      background: rgba(16, 46, 41, 0.85);
-      border: 1px solid rgba(229, 193, 88, 0.48);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.4), inset 0 0 18px rgba(229, 193, 88, 0.08);
-      color: #fffaf0;
-      padding: 20px 22px;
-      border-radius: 20px;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 21px;
-      font-weight: 600;
-      line-height: 1.35;
-      width: 100%;
-      max-width: 340px;
-      min-height: 108px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-      transform: scale(0.96);
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
-      will-change: transform;
-      z-index: 5;
-    }
-    .paper.open {
-      transform: scale(1);
-      background: rgba(24, 62, 56, 0.92);
-      border-color: rgba(229, 193, 88, 0.9);
-      box-shadow: 0 0 32px rgba(229, 193, 88, 0.28), inset 0 0 22px rgba(229, 193, 88, 0.14);
-    }
-    .paper.open::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.22), transparent);
-      transform: skewX(-25deg);
-      animation: shimmer 4.5s infinite;
-      pointer-events: none;
-    }
-    @keyframes shimmer {
-      0% { left: -120%; }
-      40%, 100% { left: 160%; }
-    }
+        .envelope-card {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(145deg, #c0392b, #8e1b10);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
 
-    .cookie-wrapper {
-      position: relative;
-      width: 164px;
-      height: 164px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 10;
-      touch-action: none;
-    }
-    .glow-bg {
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 193, 88, 0.42) 0%, rgba(229, 193, 88, 0) 70%);
-      transition: transform 0.5s ease, opacity 0.5s ease;
-      pointer-events: none;
-    }
-    .cookie-wrapper.opened .glow-bg {
-      transform: scale(1.65);
-      background: radial-gradient(circle, rgba(255, 230, 130, 0.65) 0%, rgba(229, 193, 88, 0) 72%);
-    }
-    .progress-ring {
-      position: absolute;
-      top: 0;
-      left: 0;
-      transform: rotate(-90deg);
-      pointer-events: none;
-    }
-    .progress-ring__circle {
-      stroke-dasharray: 465;
-      stroke-dashoffset: 465;
-      transition: opacity 0.35s ease;
-    }
-    .cookie-wrapper.opened .progress-ring__circle {
-      opacity: 0.35;
-    }
-    .cookie-split-box {
-      position: relative;
-      width: 130px;
-      height: 130px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-    .cookie-wrapper.holding .cookie-split-box {
-      animation: vibrate 0.14s infinite;
-    }
-    @keyframes vibrate {
-      0%, 100% { transform: scale(1.06) rotate(-2deg); }
-      50% { transform: scale(1.1) rotate(2deg); }
-    }
-    .cookie-half {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: url('cookie.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.45));
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .cookie-left {
-      clip-path: polygon(0 0, 50.5% 0, 50.5% 100%, 0 100%);
-    }
-    .cookie-right {
-      clip-path: polygon(49.5% 0, 100% 0, 100% 100%, 49.5% 100%);
-    }
-    .cookie-wrapper.opened .cookie-left {
-      transform: translate(-30px, 8px) rotate(-18deg);
-    }
-    .cookie-wrapper.opened .cookie-right {
-      transform: translate(30px, 8px) rotate(18deg);
-    }
-    .fallback-emoji {
-      font-size: 96px;
-      display: none;
-    }
+        .envelope-card:active {
+            transform: scale(0.97);
+        }
 
-    .hint {
-      margin-top: 14px;
-      font-size: 13px;
-      color: rgba(232, 224, 208, 0.72);
-      z-index: 5;
-    }
-    .action-buttons {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      z-index: 15;
-    }
-    .save-btn {
-      background: linear-gradient(135deg, #f5d77f 0%, #c89d28 100%);
-      color: #0a1f1c;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 50px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
-      display: none;
-      align-items: center;
-      gap: 8px;
-    }
-    .save-btn.visible {
-      display: inline-flex;
-    }
-    .share-btn {
-      background: rgba(15, 43, 39, 0.85);
-      border: 1px solid rgba(229, 193, 88, 0.55);
-      color: #f3d479;
-      padding: 10px 20px;
-      border-radius: 50px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-    .share-btn.visible {
-      display: inline-flex;
-    }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 105px solid #a5281b;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 2;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
 
-    /* МОДАЛЬНОЕ ОКНО ДЛЯ ВВОДА ИМЕНИ */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 13, 12, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 70;
-    }
-    .modal-overlay.show {
-      display: flex;
-    }
-    .modal-card {
-      background: #0f2b27;
-      border: 1px solid rgba(229, 193, 88, 0.6);
-      border-radius: 20px;
-      padding: 24px;
-      width: 100%;
-      max-width: 320px;
-      text-align: center;
-    }
-    .modal-title {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 24px;
-      color: #f3d479;
-      margin-bottom: 14px;
-    }
-    .name-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(229, 193, 88, 0.5);
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      font-size: 16px;
-      text-align: center;
-      outline: none;
-      margin-bottom: 14px;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-    .modal-save {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #f3d479 0%, #c89d28 100%);
-      color: #0a1f1c;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
+        .envelope-card.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
 
-    /* ЧАСТИЦЫ САЛЮТА И СНЕЖИНКИ */
-    .particle {
-      position: fixed;
-      font-size: 20px;
-      pointer-events: none;
-      z-index: 60;
-      animation: flyOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes flyOut {
-      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25); opacity: 0; }
-    }
+        .wax-seal {
+            position: relative;
+            z-index: 3;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffe066, #d4af37 70%, #997a15);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-top: 18px;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+        }
 
-    .snowflake {
-      position: fixed;
-      top: -12px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 2;
-      opacity: var(--op, 0.5);
-      animation: fall linear infinite;
-    }
-    @keyframes fall {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(var(--drift, 20px), 105vh, 0); }
-    }
-  </style>
+        .envelope-card.opening .wax-seal {
+            transform: scale(1.2);
+            opacity: 0;
+        }
+
+        .recipient-title {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .primary-btn {
+            width: 100%;
+            max-width: 310px;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #1c1026;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(253, 160, 133, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .primary-btn:active {
+            transform: scale(0.96);
+        }
+
+        .secondary-btn {
+            width: 100%;
+            max-width: 310px;
+            padding: 14px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            margin-top: 12px;
+            transition: transform 0.15s ease, background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .secondary-btn:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .card-container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 26px;
+            padding: 28px 22px;
+            text-align: center;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-greeting {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff5cc 0%, #ffd700 50%, #ffb347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .sub-greeting {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.45;
+            margin-bottom: 24px;
+        }
+
+        .cookie-zone {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 6px 0 18px;
+            cursor: pointer;
+        }
+
+        .progress-ring {
+            position: absolute;
+            width: 164px;
+            height: 164px;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring circle {
+            fill: transparent;
+            stroke-width: 6;
+            stroke-linecap: round;
+        }
+
+        .progress-bg {
+            stroke: rgba(255, 255, 255, 0.15);
+        }
+
+        .progress-bar {
+            stroke: #ffd700;
+            stroke-dasharray: 471;
+            stroke-dashoffset: 471;
+            transition: stroke-dashoffset 0.05s linear;
+        }
+
+        .cookie-emoji {
+            font-size: 92px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+            transition: transform 0.2s ease;
+            z-index: 2;
+        }
+
+        .cookie-zone.shaking .cookie-emoji {
+            animation: shake 0.18s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg) scale(1.06); }
+            25% { transform: rotate(-7deg) scale(1.08); }
+            50% { transform: rotate(0deg) scale(1.06); }
+            75% { transform: rotate(7deg) scale(1.08); }
+            100% { transform: rotate(0deg) scale(1.06); }
+        }
+
+        .hold-hint {
+            font-size: 14px;
+            color: #ffd700;
+            font-weight: 500;
+            min-height: 20px;
+        }
+
+        .prediction-box {
+            display: none;
+            width: 100%;
+            animation: popIn 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .prediction-box.visible {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .paper-scroll {
+            width: 100%;
+            background: linear-gradient(180deg, #fffdf7 0%, #f7eed6 100%);
+            color: #2c1e16;
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            border: 2px solid #e6c875;
+            position: relative;
+        }
+
+        .paper-scroll::before {
+            content: "✨ 2027 ✨";
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: #b8860b;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .prediction-text {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.45;
+            color: #23170d;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 340px;
+            background: #1f1530;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 16px;
+            outline: none;
+            text-align: center;
+        }
+
+        .name-input::placeholder {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(25, 18, 38, 0.95);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 100;
+            transition: transform 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
 </head>
 <body>
-  <div class="gold-frame"></div>
 
-  <div class="top-bar">
-    <div class="top-left-group">
-      <button class="sound-btn" id="soundToggleBtn" aria-label="Sound">🔇</button>
-      <button class="name-edit-btn" id="openNameModalBtn">
-        <svg class="gold-pencil" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
-        </svg>
-        <span class="name-btn-text" id="nameBtnText">Ааккын суруй</span>
-      </button>
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="story-canvas" width="1080" height="1920" style="display: none;"></canvas>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="top-bar">
+        <div style="display: flex; gap: 8px;">
+            <button class="icon-btn" id="music-btn" aria-label="Музыка">🔇</button>
+            <button class="icon-btn" id="edit-name-btn" style="display: none;">✏️ <span id="edit-name-label">Ааккын суруй</span></button>
+        </div>
+
+        <div class="lang-switch">
+            <button class="lang-btn active" id="lang-sah">Сахалыы</button>
+            <button class="lang-btn" id="lang-ru">Русский</button>
+        </div>
     </div>
 
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btnSah">Сахалыы</button>
-      <button class="lang-btn" id="btnRu">Русский</button>
+    <div class="screen" id="screen-envelope">
+        <div class="envelope-wrapper">
+            <div class="year-badge">✨ 2027 ✨</div>
+            
+            <div class="envelope-card" id="envelope-card">
+                <div class="envelope-flap"></div>
+                <div class="wax-seal">🎄</div>
+            </div>
+
+            <div class="recipient-title" id="envelope-title">Эйиэхэ аналлаах открытка! ✨</div>
+
+            <button class="primary-btn" id="open-envelope-btn">Открытканы арый ✉</button>
+            <button class="secondary-btn" id="set-name-envelope-btn">✏️ Кимҥэ анаммытын суруйарга</button>
+        </div>
     </div>
-  </div>
 
-  <!-- ЭКРАН 1: ЗАПЕЧАТАННЫЙ КОНВЕРТ -->
-  <div class="envelope-screen" id="envelopeScreen">
-    <div class="envelope-3d">
-      <div class="env-flap"></div>
-      <div class="env-inner-letter">✨ 2027 ✨</div>
-      <div class="wax-seal-3d">🎄</div>
-      <div class="env-bottom-content">
-        <div class="env-to" id="envTo">Эйиэхэ аналлаах открытка! ✨</div>
-        <button class="open-env-btn" id="openEnvelopeBtn">Открытканы арый ✉️</button>
-        <button class="env-add-name" id="envNameBtn">
-          <svg class="gold-pencil" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
-          </svg>
-          <span id="envNameText">Кимҥэ анаммытын суруйарга</span>
-        </button>
-      </div>
+    <div class="screen hidden" id="screen-card">
+        <div class="card-container">
+            <h1 class="main-greeting" id="card-greeting">Саҥа дьылынан! 🎄</h1>
+            <p class="sub-greeting" id="card-subtitle">2027 сыллааҕы төлгөҕүн билэргэ бэчиэнньэни тарбаххынан баттаан тутан тур ✨</p>
+
+            <div id="cookie-stage" style="display: flex; flex-direction: column; align-items: center;">
+                <div class="cookie-zone" id="cookie-zone">
+                    <svg class="progress-ring" width="164" height="164">
+                        <circle class="progress-bg" cx="82" cy="82" r="75"></circle>
+                        <circle class="progress-bar" id="progress-circle" cx="82" cy="82" r="75"></circle>
+                    </svg>
+                    <div class="cookie-emoji" id="cookie-emoji">🥠</div>
+                </div>
+                <div class="hold-hint" id="hold-hint">Тарбаххын ыытыма, иһигэр кистэлэҥ баар ✨</div>
+            </div>
+
+            <div class="prediction-box" id="prediction-box">
+                <div class="paper-scroll">
+                    <div class="prediction-text" id="prediction-text"></div>
+                </div>
+
+                <button class="primary-btn" id="share-story-btn">📤 Төлгөнү үллэһин / Поделиться</button>
+                <button class="secondary-btn" id="save-story-btn">📥 Хаартысканы уурун / Скачать</button>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <!-- ЭКРАН 2: ОСНОВНАЯ ОТКРЫТКА -->
-  <h1 class="title" id="title">Саҥа дьылынан! 🎄</h1>
-  <div class="subtitle" id="subtitle">Алыптаах бэчиэнньэни баттаан тутан тур ✨</div>
-
-  <div class="paper" id="paper">
-    2027 сыллааҕы төлгөҕүн билэргэ бэчиэнньэни тарбаххынан баттаан тутан тур ✨
-  </div>
-
-  <div class="cookie-wrapper" id="cookieBtn">
-    <div class="glow-bg"></div>
-    <svg class="progress-ring" width="164" height="164">
-      <defs>
-        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fff5cc" />
-          <stop offset="50%" stop-color="#e5c158" />
-          <stop offset="100%" stop-color="#b88a1e" />
-        </linearGradient>
-      </defs>
-      <circle
-        class="progress-ring__circle"
-        id="progressCircle"
-        stroke="url(#goldGrad)"
-        stroke-width="4.5"
-        fill="transparent"
-        r="74"
-        cx="82"
-        cy="82"
-        stroke-linecap="round"
-      />
-    </svg>
-    <div class="cookie-split-box">
-      <div class="cookie-half cookie-left"></div>
-      <div class="cookie-half cookie-right"></div>
-      <div class="fallback-emoji" id="fallbackEmoji">🥠</div>
+    <div class="modal-backdrop" id="name-modal">
+        <div class="modal-card">
+            <div class="modal-title" id="modal-title">Кимҥэ анаммыт открытканый?</div>
+            <input type="text" class="name-input" id="name-input" maxlength="24" placeholder="Ааты суруй...">
+            <button class="primary-btn" id="save-name-btn" style="max-width: 100%;">Бэлэм / Готово</button>
+        </div>
     </div>
-  </div>
 
-  <div class="hint" id="hint">Тарбаххын ыытыма, иһигэр кистэлэҥ баар ✨</div>
+    <div class="toast" id="toast"></div>
 
-  <div class="action-buttons">
-    <button class="save-btn" id="saveBtn">✨ Төлгөнү хаартысканан уурун</button>
-    <button class="share-btn" id="shareBtn">📤 Доҕотторго ыыт</button>
-  </div>
+    <script>
+        const WATERMARK_HANDLE = "@livelink_ykt";
 
-  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ИМЕНИ -->
-  <div class="modal-overlay" id="nameModal">
-    <div class="modal-card">
-      <div class="modal-title" id="modalTitle">Кимҥэ анаммыт открытканый?</div>
-      <input type="text" class="name-input" id="nameInput" maxlength="25" placeholder="Аата / Имя">
-      <button class="modal-save" id="saveNameBtn">Бэлэм / Готово</button>
-    </div>
-  </div>
+        const i18n = {
+            sah: {
+                editName: "Ааккын суруй",
+                envelopeDefault: "Эйиэхэ аналлаах открытка! ✨",
+                envelopeNamed: (name) => `${name}, эйиэхэ аналлаах открытка! ✨`,
+                openBtn: "Открытканы арый ✉",
+                setNameBtn: "✏️ Кимҥэ анаммытын суруйарга",
+                greetingDefault: "Саҥа дьылынан! 🎄",
+                greetingNamed: (name) => `Саҥа дьылынан, ${name}! 🎄`,
+                subtitle: "2027 сыллааҕы төлгөҕүн билэргэ бэчиэнньэни тарбаххынан баттаан тутан тур ✨",
+                holdHint: "Тарбаххын ыытыма, иһигэр кистэлэҥ баар ✨",
+                holdingHint: "Өссө кыратык тутан тур... ✨",
+                shareStoryBtn: "📤 Төлгөнү үллэһин (Сторис / WhatsApp)",
+                saveStoryBtn: "📥 Хаартысканы уурун",
+                modalTitle: "Кимҥэ анаммыт открытканый?",
+                inputPlaceholder: "Ааты суруй...",
+                modalDone: "Бэлэм",
+                toastSaved: "Хаартыска хачайданна! Сториска угуоххун сөп ✨",
+                toastReset: "Төлгө саҥаттан талылынна! 🔄",
+                shareTitle: "2027 сыллааҕы төлгөм ✨",
+                storyHeader: "САҤА ДЬЫЛЫНАН 2027!",
+                storySub: "Мин Саҥа дьыллааҕы төлгөм:"
+            },
+            ru: {
+                editName: "Написать имя",
+                envelopeDefault: "Открытка специально для тебя! ✨",
+                envelopeNamed: (name) => `${name}, открытка для тебя! ✨`,
+                openBtn: "Открыть открытку ✉",
+                setNameBtn: "✏️ Указать имя получателя",
+                greetingDefault: "С Новым годом! 🎄",
+                greetingNamed: (name) => `С Новым годом, ${name}! 🎄`,
+                subtitle: "Нажми и удерживай волшебное печенье пальцем, чтобы узнать предсказание на 2027 год ✨",
+                holdHint: "Не отпускай палец, внутри тайна ✨",
+                holdingHint: "Ещё чуть-чуть... ✨",
+                shareStoryBtn: "📤 Поделиться предсказанием",
+                saveStoryBtn: "📥 Сохранить картинку",
+                modalTitle: "Для кого эта открытка?",
+                inputPlaceholder: "Введите имя...",
+                modalDone: "Готово",
+                toastSaved: "Картинка сохранена! Можно выкладывать в сторис ✨",
+                toastReset: "Предсказание сброшено! 🔄",
+                shareTitle: "Моё предсказание на 2027 год ✨",
+                storyHeader: "С НОВЫМ ГОДОМ 2027!",
+                storySub: "Моё предсказание на год:"
+            }
+        };
 
-  <script>
-    const SHOP_WATERMARK = "@livelink_ykt";
-    document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+        const predictions = {
+            sah: [
+                "2027 сыл эйиэхэ улахан ситиһиини, үрдүк үөрүүнү уонна үп-харчы дэлэйиитин аҕалыа!",
+                "Саҥа сылга баҕа санааҥ барыта туолуо, саҥа аартыктар арыллыахтара!",
+                "Дьиэ кэргэҥҥэр ил-эйэ, дьол-соргу уонна чэгиэн доруобуйа олохсуйуо!",
+                "Күүппэтэх өттүгүттэн үтүө сонун уонна улахан ситиһии күүтэр!",
+                "2027 сыл — эн саҥа саҕалааһыннарыҥ уонна улахан кыайыыларыҥ сыла буолуо!",
+                "Ыраах айаннар, умнуллубат түгэннэр уонна истиҥ көрсүһүүлэр эйигин күүтэллэр!",
+                "Үлэҕэр-хамнаскар үрдүк ситиһии, баай-талым олох тосхойуо!",
+                "Сүрэҕиҥ баҕарар баҕа санаата бу сыл хайаан да туолуо!"
+            ],
+            ru: [
+                "2027 год принесёт тебе большой успех, яркие победы и финансовое изобилие!",
+                "В новом году исполнятся самые заветные мечты и откроются новые горизонты!",
+                "В твоём доме всегда будут царить гармония, тепло, счастье и крепкое здоровье!",
+                "Тебя ждёт приятный сюрприз и большая удача там, где ты совсем не ожидал!",
+                "2027 год станет годом твоих смелых идей, вдохновения и громких побед!",
+                "Впереди тебя ждут незабываемые путешествия, тёплые встречи и море радости!",
+                "Удача будет сопутствовать во всех делах, а каждый день принесёт повод для улыбки!",
+                "То, о чём ты давно мечтал, обязательно сбудется в 2027 году!"
+            ]
+        };
 
-    const bgMusic = new Audio('music.mp3');
-    bgMusic.loop = true;
-    bgMusic.volume = 0.75;
-    bgMusic.preload = 'auto';
-    let isMusicOn = false;
-    const soundToggleBtn = document.getElementById('soundToggleBtn');
-
-    function startMusic() {
-      bgMusic.play().then(() => {
-        isMusicOn = true;
-        soundToggleBtn.textContent = '🔊';
-      }).catch(() => {
-        isMusicOn = false;
-        soundToggleBtn.textContent = '🔇';
-      });
-    }
-
-    soundToggleBtn.addEventListener('click', () => {
-      if (isMusicOn) {
-        bgMusic.pause();
-        isMusicOn = false;
-        soundToggleBtn.textContent = '🔇';
-      } else {
-        startMusic();
-      }
-    });
-
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let fxCtx = null;
-
-    function playCookieCrunch() {
-      try {
-        if (!fxCtx) fxCtx = new AudioCtx();
-        if (fxCtx.state === 'suspended') fxCtx.resume();
-        const duration = 0.42;
-        const sampleRate = fxCtx.sampleRate;
-        const bufferSize = sampleRate * duration;
-        const buffer = fxCtx.createBuffer(1, bufferSize, sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          const t = i / sampleRate;
-          const burst = (t < 0.08 ? Math.sin(t * 90) : 0) +
-                        (t > 0.11 && t < 0.24 ? Math.sin(t * 140) : 0) +
-                        (t > 0.27 && t < 0.40 ? Math.sin(t * 110) * 0.7 : 0);
-          data[i] = (Math.random() * 2 - 1) * Math.abs(burst) * Math.exp(-t * 4.5);
+        const urlParams = new URLSearchParams(window.location.search);
+        let giftId = urlParams.get('id');
+        if (!giftId) {
+            giftId = 'gift_' + Math.random().toString(36).substring(2, 10);
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set('id', giftId);
+            window.history.replaceState({}, '', newUrl.toString());
         }
-        const noise = fxCtx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = fxCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(1400, fxCtx.currentTime);
-        filter.Q.setValueAtTime(1.2, fxCtx.currentTime);
-        const gain = fxCtx.createGain();
-        gain.gain.setValueAtTime(0.95, fxCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, fxCtx.currentTime + duration);
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(fxCtx.destination);
-        noise.start();
-      } catch (e) {}
-    }
 
-    const i18n = {
-      sah: {
-        envToNoName: "Эйиэхэ аналлаах открытка! ✨",
-        envToWithName: (n) => `${n}, эйиэхэ аналлаах! ✨`,
-        openEnvBtn: "Открытканы арый ✉️",
-        envNameBtn: "Кимҥэ анаммытын суруйарга",
-        titleNoName: "Саҥа дьылынан! 🎄",
-        titleWithName: (n) => `${n}, Саҥа дьылынан! 🎄`,
-        nameBtn: "Ааккын суруй",
-        modalTitle: "Кимҥэ анаммыт открытканый?",
-        subClosed: "Алыптаах бэчиэнньэни баттаан тутан тур ✨",
-        subOpened: "2027 сыллааҕы алыптаах алгыһыҥ арылынна! 🎉",
-        paperClosed: "2027 сыллааҕы төлгөҕүн билэргэ бэчиэнньэни тарбаххынан баттаан тутан тур ✨",
-        hintClosed: "Тарбаххын ыытыма, иһигэр кистэлэҥ баар ✨",
-        hintOpened: "Бэчиэнньэ сылга биирдэ эрэ алдьанар ✨",
-        saveBtn: "✨ Төлгөнү хаартысканан уурун",
-        shareBtn: "📤 Доҕотторго ыыт",
-        shareTitle: "Саҥа дьыллааҕы төлгө 2027 🎄",
-        shareText: "Бу алыптаах открытканы арыйан 2027 сыллааҕы төлгөҕүн бил! ✨",
-        storySub: "Мин 2027 сыллааҕы алгыстаах төлгөм:",
-        predictions: [
-          "2027 сыл эн олоххор саҥа сырдык аартыгы арыйыа: баҕа санааҥ барыта туолуо, дьол-соргу тосхойуо! ✨",
-          "Кэлэр сыл дьиэ кэргэҥҥэр сылаас тапталы, уйгу-быйаҥ олоҕу уонна үтүө сонуннары бэлэхтиэ! ❤️",
-          "Саҥа дьылга эйигин улахан ситиһии күүтэр: туохха барытыгар табыллыы уонна үрдүк чыпчаал тосхойуо! 🏆",
-          "2027 сыл эйиэхэ элбэх үбү-харчыны, баай-талым олоҕу уонна саҥа кыахтары аҕалыа! 💰",
-          "Күүппэтэх өттүгүттэн сүрэҕи үөрдэр олус кэрэ бэлэх уонна үтүө сонун кэлиэҕэ! 🎁",
-          "Саҥа сыл саҥа суоллары, үтүө доҕоттору уонна умнуллубат кэрэ айаннары бэлэхтиэ! ✈️",
-          "Доруобуйаҥ чэгиэн, санааҥ куруук күүстээх, оттон сүрэҕиҥ үөрүүнэн толору буолуо! ❄️",
-          "Кураннар тыастарын анныгар эппит саамай кистэлэҥ баҕа санааҥ бу сыл хайаан да туолуо! 🌠",
-          "Саҥа сылга санаабыт бары бырайыактарыҥ чэпчэкитик уонна ситиһиилээхтик олоххо киириэхтэрэ! 🚀",
-          "2027 сылга бэйэҕин үөрдэр кэрэ бэлэхтэр уонна табыгастаах атыылар элбиэхтэрэ! 🛍️",
-          "Саҥа дьыл сүрэххэр дириҥ уоскулаҥы, сырдык санааны уонна эрэллээх хардыыны аҕалыа! 🕊️",
-          "Эн дьоҕуруҥ уонна үлэҥ үрдүктүк сыаналанан, үтүө аатыҥ өссө үрдүө! 🌟",
-          "2027 сылга куруук сөптөөх бириэмэҕэ, сөптөөх сиргэ баар буолуоҥ! 🍀",
-          "Кэлэр сыл сайына олус истиҥ, оттон күннэриҥ үөрүүнэн толору буолуохтара! ☀️",
-          "Дьиэҥ иһэ куруук ыалдьытымсах, сылаас уонна дьоллоох күлүүнэн туолуо! 🥂",
-          "2027 сыл олоххор саҥа тапталы эбэтэр баар сыһыаҥҥар саҥа тыыны аҕалыа! 💞",
-          "Сулустар этэллэринэн, 2027 сылга эн дьэ үчүгэйдик утуйан туруоҥ! 😴✨",
-          "Саҥа дьылга үлэҥ чэпчэки, оттон сынньалаҥыҥ олус минньигэс буолуо! ☕🎄",
-          "Сэрэн: 2027 сылга эйигин кыра да түгэннэргэ барытыгар табыллыы күүтэр! 😄🍀",
-          "Бу сыл күлэр-үөрэр төрүөтүҥ олус элбэх буолан, санааҥ куруук көтөҕүллүө! 😂🌟"
-        ]
-      },
-      ru: {
-        envToNoName: "Вам новогодняя открытка! ✨",
-        envToWithName: (n) => `${n}, это лично для тебя! ✨`,
-        openEnvBtn: "Открыть открытку ✉️",
-        envNameBtn: "Вписать имя получателя",
-        titleNoName: "С Новым годом! 🎄",
-        titleWithName: (n) => `${n}, с Новым годом! 🎄`,
-        nameBtn: "Вписать имя",
-        modalTitle: "Для кого эта открытка?",
-        subClosed: "Зажми волшебную печеньку пальцем ✨",
-        subOpened: "Твоё пророчество на 2027 год открыто! 🎉",
-        paperClosed: "Зажми волшебную печеньку пальцем, чтобы узнать свою судьбу на 2027 год ✨",
-        hintClosed: "Не отпускай палец, внутри скрыта магия ✨",
-        hintOpened: "Печенька разламывается один раз в год ✨",
-        saveBtn: "✨ Сохранить предсказание",
-        shareBtn: "📤 Поделиться открыткой",
-        shareTitle: "Новогодняя открытка 2027 🎄",
-        shareText: "Открой волшебную печеньку и узнай своё предсказание на 2027 год! ✨",
-        storySub: "Моё пророчество на 2027 год:",
-        predictions: [
-          "2027 год станет твоей главной сценой: всё, за что ты возьмёшься с душой, превратится в громкую победу! ✨",
-          "В твоём доме в 2027 году поселятся глубокая нежность, уют и самые тёплые семейные вечера! ❤️",
-          "Твои таланты и старания получат заслуженное признание и откроют перед тобой новые высоты! 🏆",
-          "Денежный поток 2027 года уже выбрал твой адрес — готовься к щедрым подаркам судьбы и красивым покупкам! 💰",
-          "Совсем скоро тебя ждёт невероятно приятный сюрприз, от которого засияют глаза! 🎁",
-          "Грядущий год подарит тебе поездки мечты, новые горизонты и встречи, от которых теплеет на душе! ✈️",
-          "Здоровье будет крепким, энергии хватит на всё задуманное, а настроение будет на высоте! ❄️",
-          "То самое желание, которое ты загадаешь под бой курантов, уже в пути — оно сбудется раньше, чем растает снег! 🌠",
-          "В новом году все твои смелые идеи и проекты воплотятся легко, красиво и без лишней суеты! 🚀",
-          "В 2027 году тебя ждут самые удачные покупки и приятные подарки для души! 🛍️",
-          "Новый год принесёт тебе внутреннюю гармонию, спокойствие и уверенность в каждом шаге! 🕊️",
-          "Грядущий год подарит новые дороги, добрых людей и незабываемые моменты! 🌟",
-          "В 2027 году ты будешь оказываться в нужное время и в нужном месте! 🍀",
-          "Этот год подарит много солнечных дней, лёгкости и вдохновения! ☀️",
-          "Тебя ждут тёплые праздники, душевные тосты и поводы для искренней гордости собой! 🥂",
-          "2027 год наполнит твоё сердце любовью, нежностью и красивыми романтическими моментами! 💞",
-          "Звёзды говорят: в 2027 году тебе наконец-то удастся как следует выспаться! 😴✨",
-          "В новом году тебя ждёт идеальный баланс между лёгкой работой и вкусным отдыхом! ☕🎄",
-          "Осторожно: в 2027 году тебя ждёт хроническое везение во всех приятных мелочах! 😄🍀",
-          "Этот год принесёт столько поводов для улыбок, что хорошее настроение станет твоей привычкой! 😂🌟"
-        ]
-      }
-    };
+        const STORAGE_KEY = `ny2027_state_${giftId}`;
+        let currentLang = 'sah';
+        let recipientName = urlParams.get('name') || '';
+        let savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const cardId = urlParams.get('id') || 'default';
-    const IDX_KEY = `nfc_idx_27_${cardId}`;
-    const NAME_KEY = `nfc_name_27_${cardId}`;
+        if (savedState) {
+            if (savedState.lang) currentLang = savedState.lang;
+            if (savedState.name && !urlParams.get('name')) recipientName = savedState.name;
+        }
 
-    function saveData(key, val) {
-      try { localStorage.setItem(key, val); } catch (e) {}
-      document.cookie = `${key}=${encodeURIComponent(val)}; max-age=31536000; path=/`;
-    }
+        const langSahBtn = document.getElementById('lang-sah');
+        const langRuBtn = document.getElementById('lang-ru');
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const editNameBtn = document.getElementById('edit-name-btn');
+        const editNameLabel = document.getElementById('edit-name-label');
 
-    function removeData(key) {
-      try { localStorage.removeItem(key); } catch (e) {}
-      document.cookie = `${key}=; max-age=0; path=/`;
-    }
+        const screenEnvelope = document.getElementById('screen-envelope');
+        const screenCard = document.getElementById('screen-card');
+        const envelopeCard = document.getElementById('envelope-card');
+        const envelopeTitle = document.getElementById('envelope-title');
+        const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+        const setNameEnvelopeBtn = document.getElementById('set-name-envelope-btn');
 
-    function loadData(key) {
-      try {
-        const v = localStorage.getItem(key);
-        if (v !== null) return v;
-      } catch (e) {}
-      const match = document.cookie.match(new RegExp('(^| )' + key + '=([^;]+)'));
-      return match ? decodeURIComponent(match[2]) : null;
-    }
+        const cardGreeting = document.getElementById('card-greeting');
+        const cardSubtitle = document.getElementById('card-subtitle');
+        const cookieStage = document.getElementById('cookie-stage');
+        const cookieZone = document.getElementById('cookie-zone');
+        const progressCircle = document.getElementById('progress-circle');
+        const holdHint = document.getElementById('hold-hint');
 
-    const envelopeScreen = document.getElementById('envelopeScreen');
-    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
-    const envNameBtn = document.getElementById('envNameBtn');
-    const cookieBtn = document.getElementById('cookieBtn');
-    const paper = document.getElementById('paper');
-    const titleEl = document.getElementById('title');
-    const subtitleEl = document.getElementById('subtitle');
-    const hintEl = document.getElementById('hint');
-    const progressCircle = document.getElementById('progressCircle');
-    const saveBtn = document.getElementById('saveBtn');
-    const shareBtn = document.getElementById('shareBtn');
-    const fallbackEmoji = document.getElementById('fallbackEmoji');
-    const openNameModalBtn = document.getElementById('openNameModalBtn');
-    const nameModal = document.getElementById('nameModal');
-    const nameInput = document.getElementById('nameInput');
+        const predictionBox = document.getElementById('prediction-box');
+        const predictionText = document.getElementById('prediction-text');
+        const shareStoryBtn = document.getElementById('share-story-btn');
+        const saveStoryBtn = document.getElementById('save-story-btn');
 
-    const testImg = new Image();
-    testImg.src = 'cookie.png';
-    testImg.onerror = () => {
-      document.querySelectorAll('.cookie-half').forEach(el => el.style.display = 'none');
-      fallbackEmoji.style.display = 'block';
-    };
+        const nameModal = document.getElementById('name-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const nameInput = document.getElementById('name-input');
+        const saveNameBtn = document.getElementById('save-name-btn');
+        const toastEl = document.getElementById('toast');
 
-    const CIRCUMFERENCE = 465;
-    let currentLang = loadData('nfc_lang_27') || 'sah';
-    let savedIndex = loadData(IDX_KEY);
-    if (savedIndex !== null) savedIndex = parseInt(savedIndex, 10);
+        let isMusicPlaying = false;
+        let audioCtx = null;
 
-    const urlName = urlParams.get('name');
-    const isPresetName = Boolean(urlName && urlName.trim());
-    let userName = isPresetName ? urlName.trim() : (loadData(NAME_KEY) || '');
+        function unlockAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            if (!isMusicPlaying && bgMusic.paused) {
+                bgMusic.volume = 0.45;
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicBtn.textContent = '🔊';
+                }).catch(() => {});
+            }
+        }
 
-    if (isPresetName) saveData(NAME_KEY, userName);
-    if (isPresetName) {
-      envNameBtn.style.display = 'none';
-      openNameModalBtn.classList.remove('visible');
-    }
+        musicBtn.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                isMusicPlaying = false;
+                musicBtn.textContent = '🔇';
+            } else {
+                bgMusic.volume = 0.45;
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicBtn.textContent = '🔊';
+                }).catch(() => {});
+            }
+        });
 
-    function updateTexts() {
-      const t = i18n[currentLang];
-      document.getElementById('envTo').textContent = userName ? t.envToWithName(userName) : t.envToNoName;
-      openEnvelopeBtn.textContent = t.openEnvBtn;
-      document.getElementById('envNameText').textContent = t.envNameBtn;
-      titleEl.textContent = userName ? t.titleWithName(userName) : t.titleNoName;
-      document.getElementById('nameBtnText').textContent = userName ? userName : t.nameBtn;
-      document.getElementById('modalTitle').textContent = t.modalTitle;
-      saveBtn.textContent = t.saveBtn;
-      shareBtn.textContent = t.shareBtn;
+        function playCrunchSound() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
 
-      if (savedIndex !== null && t.predictions[savedIndex]) {
-        subtitleEl.textContent = t.subOpened;
-        paper.textContent = t.predictions[savedIndex];
-        hintEl.textContent = t.hintOpened;
-        paper.classList.add('open');
-        cookieBtn.classList.add('opened');
-        saveBtn.classList.add('visible');
-        shareBtn.classList.add('visible');
-        progressCircle.style.strokeDashoffset = 0;
-        if (fallbackEmoji.style.display === 'block') fallbackEmoji.textContent = '🎁';
-      } else {
-        subtitleEl.textContent = t.subClosed;
-        paper.textContent = t.paperClosed;
-        hintEl.textContent = t.hintClosed;
-        paper.classList.remove('open');
-        cookieBtn.classList.remove('opened');
-        saveBtn.classList.remove('visible');
-        shareBtn.classList.remove('visible');
+                const duration = 0.28;
+                const bufferSize = audioCtx.sampleRate * duration;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+
+                for (let i = 0; i < bufferSize; i++) {
+                    const env = Math.pow(1 - i / bufferSize, 2);
+                    const burst = (Math.sin(i * 0.08) > 0.3 ? 1 : 0.35);
+                    data[i] = (Math.random() * 2 - 1) * env * burst;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1400;
+                filter.Q.value = 1.2;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start();
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            setTimeout(() => toastEl.classList.remove('show'), 2800);
+        }
+
+        function updateUI() {
+            const t = i18n[currentLang];
+            langSahBtn.classList.toggle('active', currentLang === 'sah');
+            langRuBtn.classList.toggle('active', currentLang === 'ru');
+
+            editNameLabel.textContent = t.editName;
+            envelopeTitle.textContent = recipientName ? t.envelopeNamed(recipientName) : t.envelopeDefault;
+            openEnvelopeBtn.textContent = t.openBtn;
+            setNameEnvelopeBtn.textContent = t.setNameBtn;
+
+            cardGreeting.textContent = recipientName ? t.greetingNamed(recipientName) : t.greetingDefault;
+            cardSubtitle.textContent = t.subtitle;
+            holdHint.textContent = t.holdHint;
+            shareStoryBtn.textContent = t.shareStoryBtn;
+            saveStoryBtn.textContent = t.saveStoryBtn;
+
+            modalTitle.textContent = t.modalTitle;
+            nameInput.placeholder = t.inputPlaceholder;
+            saveNameBtn.textContent = t.modalDone;
+
+            if (savedState && savedState.predictionIndex !== undefined) {
+                const list = predictions[currentLang];
+                const idx = savedState.predictionIndex % list.length;
+                predictionText.textContent = list[idx];
+            }
+        }
+
+        function saveStateToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                lang: currentLang,
+                name: recipientName,
+                opened: savedState ? savedState.opened : false,
+                predictionIndex: savedState ? savedState.predictionIndex : undefined
+            }));
+        }
+
+        langSahBtn.addEventListener('click', () => {
+            currentLang = 'sah';
+            saveStateToStorage();
+            updateUI();
+        });
+
+        langRuBtn.addEventListener('click', () => {
+            currentLang = 'ru';
+            saveStateToStorage();
+            updateUI();
+        });
+
+        function openEnvelope() {
+            unlockAudio();
+            envelopeCard.classList.add('opening');
+            setTimeout(() => {
+                screenEnvelope.classList.add('hidden');
+                screenCard.classList.remove('hidden');
+                editNameBtn.style.display = 'flex';
+            }, 480);
+        }
+
+        envelopeCard.addEventListener('click', openEnvelope);
+        openEnvelopeBtn.addEventListener('click', openEnvelope);
+
+        function openNameModal() {
+            nameInput.value = recipientName;
+            nameModal.classList.add('open');
+            setTimeout(() => nameInput.focus(), 100);
+        }
+
+        setNameEnvelopeBtn.addEventListener('click', openNameModal);
+        editNameBtn.addEventListener('click', openNameModal);
+
+        saveNameBtn.addEventListener('click', () => {
+            recipientName = nameInput.value.trim();
+            nameModal.classList.remove('open');
+            saveStateToStorage();
+            updateUI();
+        });
+
+        nameModal.addEventListener('click', (e) => {
+            if (e.target === nameModal) nameModal.classList.remove('open');
+        });
+
+        const HOLD_DURATION = 1500;
+        const CIRCUMFERENCE = 2 * Math.PI * 75;
+        progressCircle.style.strokeDasharray = CIRCUMFERENCE;
         progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
-        if (fallbackEmoji.style.display === 'block') fallbackEmoji.textContent = '🥠';
-      }
-    }
 
-    function setLang(lang) {
-      currentLang = lang;
-      saveData('nfc_lang_27', lang);
-      document.getElementById('btnSah').classList.toggle('active', lang === 'sah');
-      document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
-      updateTexts();
-    }
+        let holdTimer = null;
+        let holdStart = 0;
+        let isBroken = false;
 
-    document.getElementById('btnSah').addEventListener('click', () => setLang('sah'));
-    document.getElementById('btnRu').addEventListener('click', () => setLang('ru'));
+        function startHold(e) {
+            if (isBroken) return;
+            if (e.cancelable) e.preventDefault();
+            unlockAudio();
 
-    openEnvelopeBtn.addEventListener('click', () => {
-      startMusic();
-      launchFireworks(window.innerWidth / 2, window.innerHeight / 2);
-      envelopeScreen.classList.add('opening');
-      if (!isPresetName) openNameModalBtn.classList.add('visible');
-      if (navigator.vibrate) navigator.vibrate(30);
-    });
+            holdStart = Date.now();
+            cookieZone.classList.add('shaking');
+            holdHint.textContent = i18n[currentLang].holdingHint;
 
-    function openNameModal() {
-      nameInput.value = userName;
-      nameModal.classList.add('show');
-      setTimeout(() => nameInput.focus(), 100);
-    }
-
-    openNameModalBtn.addEventListener('click', openNameModal);
-    envNameBtn.addEventListener('click', openNameModal);
-
-    document.getElementById('saveNameBtn').addEventListener('click', () => {
-      userName = nameInput.value.trim();
-      saveData(NAME_KEY, userName);
-      nameModal.classList.remove('show');
-      updateTexts();
-    });
-
-    nameModal.addEventListener('click', (e) => {
-      if (e.target === nameModal) nameModal.classList.remove('show');
-    });
-
-    let resetTaps = 0;
-    let resetTimer = null;
-    titleEl.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      resetTaps++;
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => { resetTaps = 0; }, 1500);
-      if (resetTaps >= 5) {
-        resetTaps = 0;
-        savedIndex = null;
-        removeData(IDX_KEY);
-        if (navigator.vibrate) navigator.vibrate(40);
-        updateTexts();
-      }
-    });
-
-    setLang(currentLang);
-
-    let holdAnimId = null;
-    let holdStartTime = null;
-    const HOLD_DURATION = 1350;
-
-    function startHold(e) {
-      if (e.cancelable) e.preventDefault();
-      if (!fxCtx && AudioCtx) fxCtx = new AudioCtx();
-      if (fxCtx && fxCtx.state === 'suspended') fxCtx.resume();
-      if (savedIndex !== null) {
-        const rect = cookieBtn.getBoundingClientRect();
-        launchFireworks(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        return;
-      }
-      if (holdAnimId) cancelAnimationFrame(holdAnimId);
-      cookieBtn.classList.add('holding');
-      if (navigator.vibrate) navigator.vibrate(20);
-      holdStartTime = performance.now();
-
-      function tick(now) {
-        const elapsed = now - holdStartTime;
-        const ratio = Math.min(1, elapsed / HOLD_DURATION);
-        progressCircle.style.strokeDashoffset = CIRCUMFERENCE - ratio * CIRCUMFERENCE;
-        if (ratio >= 1) {
-          holdAnimId = null;
-          cookieBtn.classList.remove('holding');
-          openCookie();
-        } else {
-          holdAnimId = requestAnimationFrame(tick);
+            holdTimer = requestAnimationFrame(updateHoldProgress);
         }
-      }
-      holdAnimId = requestAnimationFrame(tick);
-    }
 
-    function cancelHold() {
-      if (savedIndex !== null) return;
-      if (holdAnimId) {
-        cancelAnimationFrame(holdAnimId);
-        holdAnimId = null;
-      }
-      cookieBtn.classList.remove('holding');
-      progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
-    }
+        function updateHoldProgress() {
+            const elapsed = Date.now() - holdStart;
+            const progress = Math.min(elapsed / HOLD_DURATION, 1);
+            const offset = CIRCUMFERENCE * (1 - progress);
+            progressCircle.style.strokeDashoffset = offset;
 
-    function openCookie() {
-      if (navigator.vibrate) navigator.vibrate(50);
-      playCookieCrunch();
-      const rect = cookieBtn.getBoundingClientRect();
-      launchFireworks(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      savedIndex = Math.floor(Math.random() * i18n.sah.predictions.length);
-      saveData(IDX_KEY, savedIndex);
-      updateTexts();
-    }
-
-    cookieBtn.addEventListener('pointerdown', startHold);
-    cookieBtn.addEventListener('pointerup', cancelHold);
-    cookieBtn.addEventListener('pointerleave', cancelHold);
-    cookieBtn.addEventListener('pointercancel', cancelHold);
-
-    shareBtn.addEventListener('click', async () => {
-      const t = i18n[currentLang];
-      const cleanUrl = new URL(window.location.href);
-      cleanUrl.searchParams.delete('name');
-      cleanUrl.searchParams.set('id', 'gift_' + Math.random().toString(36).substring(2, 7));
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: t.shareTitle,
-            text: t.shareText,
-            url: cleanUrl.toString()
-          });
-        } catch (err) {}
-      } else {
-        try {
-          await navigator.clipboard.writeText(cleanUrl.toString());
-          const oldText = shareBtn.textContent;
-          shareBtn.textContent = currentLang === 'sah' ? '✅ Ссылка копияланна!' : '✅ Ссылка скопирована!';
-          setTimeout(() => { shareBtn.textContent = oldText; }, 2000);
-        } catch (err) {}
-      }
-    });
-
-    saveBtn.addEventListener('click', () => {
-      const t = i18n[currentLang];
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1920;
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createRadialGradient(540, 350, 100, 540, 960, 1450);
-      grad.addColorStop(0, '#174942');
-      grad.addColorStop(0.55, '#091e1b');
-      grad.addColorStop(1, '#030b0a');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
-
-      ctx.strokeStyle = 'rgba(229, 193, 88, 0.35)';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(42, 42, 996, 1836);
-
-      for (let i = 0; i < 45; i++) {
-        const sx = Math.random() * 1080;
-        const sy = Math.random() * 1920;
-        const sr = 3 + Math.random() * 6;
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(243, 212, 121, 0.35)' : 'rgba(255, 250, 240, 0.3)';
-        ctx.beginPath();
-        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.fillStyle = '#e5c158';
-      ctx.font = 'bold 66px Georgia, serif';
-      ctx.textAlign = 'center';
-      const headerTxt = userName ? t.titleWithName(userName) : t.titleNoName;
-      ctx.fillText(headerTxt, 540, 350);
-
-      ctx.fillStyle = 'rgba(232, 224, 208, 0.82)';
-      ctx.font = '36px sans-serif';
-      ctx.fillText(t.storySub, 540, 430);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.beginPath();
-      ctx.roundRect(100, 520, 880, 660, 45);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(229, 193, 88, 0.8)';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      ctx.fillStyle = '#fffaf0';
-      ctx.font = 'bold 50px Georgia, serif';
-      wrapText(ctx, t.predictions[savedIndex], 540, 740, 770, 70);
-
-      if (testImg.complete && testImg.naturalWidth > 0) {
-        ctx.drawImage(testImg, 390, 1245, 300, 300);
-      } else {
-        ctx.font = '150px sans-serif';
-        ctx.fillText('🥠✨', 540, 1410);
-      }
-
-      ctx.fillStyle = 'rgba(229, 193, 88, 0.65)';
-      ctx.font = '32px sans-serif';
-      ctx.fillText(SHOP_WATERMARK, 540, 1795);
-
-      const link = document.createElement('a');
-      link.download = 'prediction-2027.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    });
-
-    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
-      const words = text.split(' ');
-      let line = '';
-      let lines = [];
-      for (let n = 0; n < words.length; n++) {
-        const testLine = line + words[n] + ' ';
-        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-          lines.push(line);
-          line = words[n] + ' ';
-        } else {
-          line = testLine;
+            if (progress < 1) {
+                holdTimer = requestAnimationFrame(updateHoldProgress);
+            } else {
+                breakCookie();
+            }
         }
-      }
-      lines.push(line);
-      const startY = y - ((lines.length - 1) * lineHeight) / 2 + 80;
-      lines.forEach((l, i) => ctx.fillText(l.trim(), x, startY + i * lineHeight));
-    }
 
-    const particles = ["✨", "⭐", "💛", "🎄"];
-    function launchFireworks(centerX, centerY) {
-      for (let i = 0; i < 14; i++) {
-        createParticle(centerX, centerY);
-      }
-    }
+        function cancelHold() {
+            if (isBroken) return;
+            cancelAnimationFrame(holdTimer);
+            cookieZone.classList.remove('shaking');
+            progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
+            holdHint.textContent = i18n[currentLang].holdHint;
+        }
 
-    function createParticle(x, y) {
-      const el = document.createElement('div');
-      el.className = 'particle';
-      el.textContent = particles[Math.floor(Math.random() * particles.length)];
-      el.style.left = x + 'px';
-      el.style.top = y + 'px';
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 75 + Math.random() * 110;
-      el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-      el.style.setProperty('--dy', Math.sin(angle) * dist - 40 + 'px');
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1200);
-    }
+        function breakCookie() {
+            isBroken = true;
+            cookieZone.classList.remove('shaking');
+            playCrunchSound();
 
-    for (let i = 0; i < 24; i++) {
-      const flake = document.createElement('div');
-      flake.className = 'snowflake';
-      const size = 3 + Math.random() * 4;
-      const isGold = i % 4 === 0;
-      flake.style.width = size + 'px';
-      flake.style.height = size + 'px';
-      flake.style.left = Math.random() * 100 + 'vw';
-      flake.style.background = isGold
-        ? 'radial-gradient(circle, #ffe89e 0%, rgba(255,232,158,0) 75%)'
-        : 'radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0) 75%)';
-      flake.style.setProperty('--op', (0.35 + Math.random() * 0.45).toFixed(2));
-      flake.style.setProperty('--drift', (-20 + Math.random() * 40) + 'px');
-      flake.style.animationDuration = (7 + Math.random() * 7) + 's';
-      flake.style.animationDelay = Math.random() * 6 + 's';
-      document.body.appendChild(flake);
-    }
-  </script>
+            if (navigator.vibrate) {
+                navigator.vibrate();
+            }
+
+            const idx = Math.floor(Math.random() * predictions[currentLang].length);
+            savedState = {
+                lang: currentLang,
+                name: recipientName,
+                opened: true,
+                predictionIndex: idx
+            };
+            saveStateToStorage();
+
+            cookieStage.style.display = 'none';
+            predictionBox.classList.add('visible');
+            updateUI();
+        }
+
+        cookieZone.addEventListener('mousedown', startHold);
+        cookieZone.addEventListener('touchstart', startHold, { passive: false });
+        window.addEventListener('mouseup', cancelHold);
+        window.addEventListener('touchend', cancelHold);
+        window.addEventListener('touchcancel', cancelHold);
+
+        let tapCount = 0;
+        let tapResetTimer = null;
+        cardGreeting.addEventListener('click', () => {
+            tapCount++;
+            clearTimeout(tapResetTimer);
+            tapResetTimer = setTimeout(() => { tapCount = 0; }, 1200);
+
+            if (tapCount >= 5) {
+                tapCount = 0;
+                isBroken = false;
+                savedState = null;
+                localStorage.removeItem(STORAGE_KEY);
+                progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
+                predictionBox.classList.remove('visible');
+                cookieStage.style.display = 'flex';
+                updateUI();
+                showToast(i18n[currentLang].toastReset);
+            }
+        });
+
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            const lines = [];
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    lines.push(line.trim());
+                    line = words[n] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line.trim());
+
+            const totalHeight = lines.length * lineHeight;
+            let startY = y - totalHeight / 2 + lineHeight / 2;
+
+            for (let i = 0; i < lines.length; i++) {
+                ctx.fillText(lines[i], x, startY + i * lineHeight);
+            }
+        }
+
+        function renderStoryCanvas() {
+            const canvas = document.getElementById('story-canvas');
+            const ctx = canvas.getContext('2d');
+            const t = i18n[currentLang];
+
+            const grad = ctx.createRadialGradient(540, 450, 80, 540, 960, 1250);
+            grad.addColorStop(0, '#2c1b47');
+            grad.addColorStop(0.55, '#130b24');
+            grad.addColorStop(1, '#07040e');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1080, 1920);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+            for (let i = 0; i < 65; i++) {
+                const sx = (i * 173) % 1080;
+                const sy = (i * 293) % 1920;
+                const sr = (i % 5) + 2;
+                ctx.beginPath();
+                ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 54px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('✨ ' + t.storyHeader + ' ✨', 540, 290);
+
+            if (recipientName) {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '600 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                ctx.fillText(recipientName, 540, 370);
+            }
+
+            ctx.font = '150px serif';
+            ctx.fillText('🥠', 540, 560);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.font = '500 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(t.storySub, 540, 680);
+
+            ctx.fillStyle = '#fffcf2';
+            ctx.beginPath();
+            ctx.roundRect(100, 740, 880, 620, 44);
+            ctx.fill();
+
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = '#e6c875';
+            ctx.stroke();
+
+            ctx.fillStyle = '#23170d';
+            ctx.font = 'bold 48px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            wrapText(ctx, predictionText.textContent, 540, 1050, 760, 68);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.font = '600 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(WATERMARK_HANDLE, 540, 1780);
+
+            return canvas;
+        }
+
+        function downloadImage(canvas) {
+            const t = i18n[currentLang];
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `2027_prediction_${Date.now()}.png`;
+            link.href = dataUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(t.toastSaved);
+        }
+
+        shareStoryBtn.addEventListener('click', () => {
+            const canvas = renderStoryCanvas();
+            const t = i18n[currentLang];
+
+            canvas.toBlob(async (blob) => {
+                if (!blob) {
+                    downloadImage(canvas);
+                    return;
+                }
+
+                const file = new File([blob], '2027_prediction.png', { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: t.shareTitle
+                        });
+                        return;
+                    } catch (err) {
+                        if (err.name === 'AbortError') return;
+                    }
+                }
+
+                downloadImage(canvas);
+            }, 'image/png');
+        });
+
+        saveStoryBtn.addEventListener('click', () => {
+            const canvas = renderStoryCanvas();
+            downloadImage(canvas);
+        });
+
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let width = snowCanvas.width = window.innerWidth;
+        let height = snowCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = snowCanvas.width = window.innerWidth;
+            height = snowCanvas.height = window.innerHeight;
+        });
+
+        const flakes = Array.from({ length: 55 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.5 + 1,
+            speedY: Math.random() * 1.1 + 0.4,
+            speedX: (Math.random() - 0.5) * 0.5
+        }));
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, width, height);
+            snowCtx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            snowCtx.beginPath();
+            for (const f of flakes) {
+                snowCtx.moveTo(f.x, f.y);
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                f.y += f.speedY;
+                f.x += f.speedX;
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+            }
+            snowCtx.fill();
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        if (savedState && savedState.opened) {
+            isBroken = true;
+            screenEnvelope.classList.add('hidden');
+            screenCard.classList.remove('hidden');
+            editNameBtn.style.display = 'flex';
+            cookieStage.style.display = 'none';
+            predictionBox.classList.add('visible');
+        }
+
+        updateUI();
+    </script>
 </body>
 </html>
