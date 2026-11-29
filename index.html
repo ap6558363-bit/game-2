@@ -4,33 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Саҥа дьылынан! • С Новым годом! 🎄</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
     body {
-      margin: 0;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at 50% 20%, #174942 0%, #091e1b 55%, #030b0a 100%);
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       text-align: center;
-      padding: 60px 24px calc(26px + env(safe-area-inset-bottom));
+      padding: 60px 24px calc(24px + env(safe-area-inset-bottom));
       color: #f8f5ec;
       position: relative;
     }
 
-    /* Тонкая двойная золотая рамка открытки */
     .gold-frame {
       position: fixed;
       inset: 8px;
@@ -47,7 +49,6 @@
       border-radius: 15px;
     }
 
-    /* Верхняя панель в одну ровную линию */
     .top-bar {
       position: absolute;
       top: 18px;
@@ -67,9 +68,7 @@
     }
     .sound-btn {
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(15, 43, 39, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.45);
       color: #f8f5ec;
       font-size: 13px;
@@ -83,33 +82,26 @@
       padding: 0;
     }
     .name-edit-btn {
-      display: inline-flex;
+      display: none;
       align-items: center;
       gap: 6px;
       max-width: 145px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(15, 43, 39, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.45);
       color: #f8f5ec;
-      font-family: 'Montserrat', sans-serif;
+      font-family: inherit;
       font-size: 12px;
       font-weight: 500;
       padding: 6px 11px;
       border-radius: 25px;
       cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
     }
     .name-edit-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
+      display: inline-flex;
     }
     .gold-pencil {
       flex-shrink: 0;
       stroke: #e5c158;
-      filter: drop-shadow(0 0 4px rgba(229, 193, 88, 0.45));
     }
     .name-btn-text {
       white-space: nowrap;
@@ -120,9 +112,7 @@
     .lang-switch {
       flex-shrink: 0;
       display: flex;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(15, 43, 39, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 30px;
       padding: 2px;
@@ -131,20 +121,20 @@
       background: transparent;
       border: none;
       color: rgba(248, 245, 236, 0.72);
-      font-family: 'Montserrat', sans-serif;
+      font-family: inherit;
       font-size: 11px;
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 25px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .lang-btn.active {
       background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
       color: #0a1f1c;
     }
 
-    /* ЭКРАН 1: 3D-КОНВЕРТ С ОТКИДНЫМ КЛАПАНОМ */
+    /* ЭКРАН 1: 3D-КОНВЕРТ */
     .envelope-screen {
       position: fixed;
       inset: 0;
@@ -156,7 +146,8 @@
       padding: 24px;
       z-index: 40;
       perspective: 1000px;
-      transition: opacity 0.65s ease 0.75s;
+      transition: opacity 0.6s ease 0.7s;
+      will-change: opacity;
     }
     .envelope-screen.opening {
       opacity: 0;
@@ -171,7 +162,7 @@
       background: linear-gradient(145deg, #133c36 0%, #0a221e 100%);
       border: 1.5px solid rgba(229, 193, 88, 0.65);
       border-radius: 22px;
-      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(229, 193, 88, 0.08);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(229, 193, 88, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -179,7 +170,6 @@
       padding: 22px 20px;
     }
 
-    /* Треугольный клапан конверта */
     .env-flap {
       position: absolute;
       top: 0;
@@ -191,7 +181,8 @@
       border-top-left-radius: 20px;
       border-top-right-radius: 20px;
       transform-origin: top center;
-      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
       z-index: 4;
       border-top: 1px solid rgba(229, 193, 88, 0.75);
     }
@@ -200,7 +191,6 @@
       z-index: 1;
     }
 
-    /* Выезжающая золотая карточка изнутри конверта (полностью скрыта под клапаном до открытия) */
     .env-inner-letter {
       position: absolute;
       top: 18px;
@@ -214,12 +204,13 @@
       justify-content: flex-start;
       padding-top: 18px;
       color: #0a1f1c;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 24px;
       font-weight: 700;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       opacity: 0;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.2s ease 0.2s;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s, opacity 0.2s ease 0.15s;
+      will-change: transform, opacity;
       z-index: 2;
     }
     .envelope-screen.opening .env-inner-letter {
@@ -227,7 +218,6 @@
       transform: translateY(-92px) scale(1.06);
     }
 
-    /* Сургучная печать */
     .wax-seal-3d {
       position: absolute;
       top: 112px;
@@ -235,7 +225,7 @@
       height: 74px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #f5d77f 0%, #c99724 65%, #8f650d 100%);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -243,15 +233,15 @@
       border: 2.5px solid rgba(255, 243, 196, 0.65);
       z-index: 5;
       animation: pulseSeal 2.2s infinite ease-in-out;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
     @keyframes pulseSeal {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+      50% { transform: scale(1.05); }
     }
     .envelope-screen.opening .wax-seal-3d {
       animation: none;
-      transform: scale(1.45);
+      transform: scale(1.4);
       opacity: 0;
     }
 
@@ -265,7 +255,7 @@
       align-items: center;
     }
     .env-to {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 26px;
       font-weight: 700;
       color: #f3d479;
@@ -285,9 +275,9 @@
       left: -120%;
       width: 55%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
       transform: skewX(-25deg);
-      animation: btnShimmer 3.8s infinite;
+      animation: btnShimmer 4s infinite;
       pointer-events: none;
     }
     @keyframes btnShimmer {
@@ -302,22 +292,23 @@
       border: none;
       padding: 14px 22px;
       border-radius: 50px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
-      transition: transform 0.15s;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35);
+      transition: transform 0.12s;
     }
     .open-env-btn:active {
       transform: scale(0.96);
     }
+
     .env-add-name {
       margin-top: 12px;
       background: transparent;
       border: none;
       color: #e5c158;
-      font-family: 'Montserrat', sans-serif;
+      font-family: inherit;
       font-size: 12px;
       cursor: pointer;
       padding: 4px 8px;
@@ -329,58 +320,55 @@
       text-decoration: underline;
     }
 
-    /* ЭКРАН 2: ОСНОВНАЯ ОТКРЫТКА */
+    /* ЭКРАН 2: ОСНОВНОЙ ЭКРАН С ПЕЧЕНЬКОЙ */
     .title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 33px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 32px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin: 0 0 6px 0;
       line-height: 1.15;
       background: linear-gradient(135deg, #fff5cc 0%, #e5c158 50%, #b88a1e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 12px rgba(212, 175, 55, 0.35));
       z-index: 5;
       cursor: pointer;
     }
     .subtitle {
       font-size: 13px;
       color: rgba(232, 224, 208, 0.8);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       z-index: 5;
     }
-
     .paper {
       position: relative;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(16, 46, 41, 0.85);
       border: 1px solid rgba(229, 193, 88, 0.48);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(229, 193, 88, 0.08);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.4), inset 0 0 18px rgba(229, 193, 88, 0.08);
       color: #fffaf0;
-      padding: 22px 24px;
+      padding: 20px 22px;
       border-radius: 20px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 21px;
       font-weight: 600;
       line-height: 1.35;
       width: 100%;
       max-width: 340px;
-      min-height: 112px;
+      min-height: 108px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       transform: scale(0.96);
-      transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease, box-shadow 0.4s ease;
+      will-change: transform;
       z-index: 5;
     }
     .paper.open {
       transform: scale(1);
-      background: rgba(255, 250, 240, 0.12);
+      background: rgba(24, 62, 56, 0.92);
       border-color: rgba(229, 193, 88, 0.9);
-      box-shadow: 0 0 38px rgba(229, 193, 88, 0.32), inset 0 0 25px rgba(229, 193, 88, 0.16);
+      box-shadow: 0 0 32px rgba(229, 193, 88, 0.28), inset 0 0 22px rgba(229, 193, 88, 0.14);
     }
     .paper.open::after {
       content: "";
@@ -389,7 +377,7 @@
       left: -120%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.25), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 196, 0.22), transparent);
       transform: skewX(-25deg);
       animation: shimmer 4.5s infinite;
       pointer-events: none;
@@ -401,8 +389,8 @@
 
     .cookie-wrapper {
       position: relative;
-      width: 170px;
-      height: 170px;
+      width: 164px;
+      height: 164px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -412,18 +400,16 @@
     }
     .glow-bg {
       position: absolute;
-      width: 125px;
-      height: 125px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 193, 88, 0.45) 0%, rgba(229, 193, 88, 0) 70%);
-      filter: blur(8px);
-      transition: all 0.5s ease;
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.42) 0%, rgba(229, 193, 88, 0) 70%);
+      transition: transform 0.5s ease, opacity 0.5s ease;
       pointer-events: none;
     }
     .cookie-wrapper.opened .glow-bg {
-      width: 210px;
-      height: 210px;
-      background: radial-gradient(circle, rgba(255, 230, 130, 0.78) 0%, rgba(229, 193, 88, 0) 72%);
+      transform: scale(1.65);
+      background: radial-gradient(circle, rgba(255, 230, 130, 0.65) 0%, rgba(229, 193, 88, 0) 72%);
     }
     .progress-ring {
       position: absolute;
@@ -433,17 +419,17 @@
       pointer-events: none;
     }
     .progress-ring__circle {
-      stroke-dasharray: 484;
-      stroke-dashoffset: 484;
-      transition: stroke-dashoffset 0.05s linear, opacity 0.4s ease;
+      stroke-dasharray: 465;
+      stroke-dashoffset: 465;
+      transition: opacity 0.35s ease;
     }
     .cookie-wrapper.opened .progress-ring__circle {
-      opacity: 0.3;
+      opacity: 0.35;
     }
     .cookie-split-box {
       position: relative;
-      width: 135px;
-      height: 135px;
+      width: 130px;
+      height: 130px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -466,8 +452,9 @@
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.45));
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
     .cookie-left {
       clip-path: polygon(0 0, 50.5% 0, 50.5% 100%, 0 100%);
@@ -476,51 +463,71 @@
       clip-path: polygon(49.5% 0, 100% 0, 100% 100%, 49.5% 100%);
     }
     .cookie-wrapper.opened .cookie-left {
-      transform: translate(-32px, 8px) rotate(-18deg);
+      transform: translate(-30px, 8px) rotate(-18deg);
     }
     .cookie-wrapper.opened .cookie-right {
-      transform: translate(32px, 8px) rotate(18deg);
+      transform: translate(30px, 8px) rotate(18deg);
     }
     .fallback-emoji {
-      font-size: 100px;
+      font-size: 96px;
       display: none;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
     }
+
     .hint {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 13px;
       color: rgba(232, 224, 208, 0.72);
       z-index: 5;
     }
-
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      z-index: 15;
+    }
     .save-btn {
-      margin-top: 16px;
       background: linear-gradient(135deg, #f5d77f 0%, #c89d28 100%);
       color: #0a1f1c;
       border: none;
-      padding: 13px 24px;
+      padding: 12px 24px;
       border-radius: 50px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.38);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
       display: none;
       align-items: center;
       gap: 8px;
-      z-index: 15;
     }
     .save-btn.visible {
       display: inline-flex;
     }
+    .share-btn {
+      background: rgba(15, 43, 39, 0.85);
+      border: 1px solid rgba(229, 193, 88, 0.55);
+      color: #f3d479;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .share-btn.visible {
+      display: inline-flex;
+    }
 
-    /* Модальное окно ввода имени */
+    /* МОДАЛЬНОЕ ОКНО ДЛЯ ВВОДА ИМЕНИ */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(4, 13, 12, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(4, 13, 12, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
@@ -540,7 +547,7 @@
       text-align: center;
     }
     .modal-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-size: 24px;
       color: #f3d479;
       margin-bottom: 14px;
@@ -570,30 +577,32 @@
       font-size: 14px;
       cursor: pointer;
     }
+
+    /* ЧАСТИЦЫ САЛЮТА И СНЕЖИНКИ */
     .particle {
-      position: absolute;
-      font-size: 22px;
+      position: fixed;
+      font-size: 20px;
       pointer-events: none;
-      animation: fly 1.35s ease-out forwards;
-      z-index: 45;
+      z-index: 60;
+      animation: flyOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes fly {
-      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(180deg); opacity: 0; }
+    @keyframes flyOut {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25); opacity: 0; }
     }
+
     .snowflake {
-      position: absolute;
-      top: -15px;
+      position: fixed;
+      top: -12px;
       border-radius: 50%;
       pointer-events: none;
-      animation: snowfall linear infinite;
       z-index: 2;
+      opacity: var(--op, 0.5);
+      animation: fall linear infinite;
     }
-    @keyframes snowfall {
-      0% { transform: translate(0, 0); opacity: 0; }
-      15% { opacity: var(--op); }
-      85% { opacity: var(--op); }
-      100% { transform: translate(var(--drift), 106vh); opacity: 0; }
+    @keyframes fall {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(var(--drift, 20px), 105vh, 0); }
     }
   </style>
 </head>
@@ -602,7 +611,7 @@
 
   <div class="top-bar">
     <div class="top-left-group">
-      <button class="sound-btn" id="soundToggleBtn" aria-label="Звук">🔇</button>
+      <button class="sound-btn" id="soundToggleBtn" aria-label="Sound">🔇</button>
       <button class="name-edit-btn" id="openNameModalBtn">
         <svg class="gold-pencil" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
@@ -610,12 +619,14 @@
         <span class="name-btn-text" id="nameBtnText">Ааккын суруй</span>
       </button>
     </div>
+
     <div class="lang-switch">
       <button class="lang-btn active" id="btnSah">Сахалыы</button>
       <button class="lang-btn" id="btnRu">Русский</button>
     </div>
   </div>
 
+  <!-- ЭКРАН 1: ЗАПЕЧАТАННЫЙ КОНВЕРТ -->
   <div class="envelope-screen" id="envelopeScreen">
     <div class="envelope-3d">
       <div class="env-flap"></div>
@@ -634,6 +645,7 @@
     </div>
   </div>
 
+  <!-- ЭКРАН 2: ОСНОВНАЯ ОТКРЫТКА -->
   <h1 class="title" id="title">Саҥа дьылынан! 🎄</h1>
   <div class="subtitle" id="subtitle">Алыптаах бэчиэнньэни баттаан тутан тур ✨</div>
 
@@ -643,9 +655,25 @@
 
   <div class="cookie-wrapper" id="cookieBtn">
     <div class="glow-bg"></div>
-    <svg class="progress-ring" width="170" height="170">
-      <circle stroke="rgba(229, 193, 88, 0.22)" stroke-width="4" fill="transparent" r="77" cx="85" cy="85"></circle>
-      <circle class="progress-ring__circle" id="progressCircle" stroke="#f3d479" stroke-width="4" stroke-linecap="round" fill="transparent" r="77" cx="85" cy="85"></circle>
+    <svg class="progress-ring" width="164" height="164">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff5cc" />
+          <stop offset="50%" stop-color="#e5c158" />
+          <stop offset="100%" stop-color="#b88a1e" />
+        </linearGradient>
+      </defs>
+      <circle
+        class="progress-ring__circle"
+        id="progressCircle"
+        stroke="url(#goldGrad)"
+        stroke-width="4.5"
+        fill="transparent"
+        r="74"
+        cx="82"
+        cy="82"
+        stroke-linecap="round"
+      />
     </svg>
     <div class="cookie-split-box">
       <div class="cookie-half cookie-left"></div>
@@ -655,20 +683,25 @@
   </div>
 
   <div class="hint" id="hint">Тарбаххын ыытыма, иһигэр кистэлэҥ баар ✨</div>
-  <button class="save-btn" id="saveBtn">✨ Төлгөнү хаартысканан уурун</button>
 
+  <div class="action-buttons">
+    <button class="save-btn" id="saveBtn">✨ Төлгөнү хаартысканан уурун</button>
+    <button class="share-btn" id="shareBtn">📤 Доҕотторго ыыт</button>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ИМЕНИ -->
   <div class="modal-overlay" id="nameModal">
     <div class="modal-card">
       <div class="modal-title" id="modalTitle">Кимҥэ анаммыт открытканый?</div>
-      <input type="text" class="name-input" id="nameInput" maxlength="24" placeholder="...">
+      <input type="text" class="name-input" id="nameInput" maxlength="25" placeholder="Аата / Имя">
       <button class="modal-save" id="saveNameBtn">Бэлэм / Готово</button>
     </div>
   </div>
 
   <script>
     const SHOP_WATERMARK = "@livelink_ykt";
+    document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
 
-    // Фоновая мелодия music.mp3 (молчит до нажатия на кнопку открытия конверта)
     const bgMusic = new Audio('music.mp3');
     bgMusic.loop = true;
     bgMusic.volume = 0.75;
@@ -696,7 +729,6 @@
       }
     });
 
-    // Реалистичный хруст/треск печеньки при разломе
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let fxCtx = null;
 
@@ -704,32 +736,27 @@
       try {
         if (!fxCtx) fxCtx = new AudioCtx();
         if (fxCtx.state === 'suspended') fxCtx.resume();
-        const duration = 0.45;
+        const duration = 0.42;
         const sampleRate = fxCtx.sampleRate;
         const bufferSize = sampleRate * duration;
         const buffer = fxCtx.createBuffer(1, bufferSize, sampleRate);
         const data = buffer.getChannelData(0);
-
         for (let i = 0; i < bufferSize; i++) {
           const t = i / sampleRate;
-          const burst = (t < 0.09 ? Math.sin(t * 95) : 0) +
-                        (t > 0.12 && t < 0.26 ? Math.sin(t * 145) : 0) +
-                        (t > 0.29 && t < 0.43 ? Math.sin(t * 115) * 0.8 : 0);
-          data[i] = (Math.random() * 2 - 1) * Math.abs(burst) * Math.exp(-t * 4.0);
+          const burst = (t < 0.08 ? Math.sin(t * 90) : 0) +
+                        (t > 0.11 && t < 0.24 ? Math.sin(t * 140) : 0) +
+                        (t > 0.27 && t < 0.40 ? Math.sin(t * 110) * 0.7 : 0);
+          data[i] = (Math.random() * 2 - 1) * Math.abs(burst) * Math.exp(-t * 4.5);
         }
-
         const noise = fxCtx.createBufferSource();
         noise.buffer = buffer;
-
         const filter = fxCtx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(1450, fxCtx.currentTime);
-        filter.Q.setValueAtTime(1.1, fxCtx.currentTime);
-
+        filter.frequency.setValueAtTime(1400, fxCtx.currentTime);
+        filter.Q.setValueAtTime(1.2, fxCtx.currentTime);
         const gain = fxCtx.createGain();
-        gain.gain.setValueAtTime(1.0, fxCtx.currentTime);
+        gain.gain.setValueAtTime(0.95, fxCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, fxCtx.currentTime + duration);
-
         noise.connect(filter);
         filter.connect(gain);
         gain.connect(fxCtx.destination);
@@ -753,6 +780,9 @@
         hintClosed: "Тарбаххын ыытыма, иһигэр кистэлэҥ баар ✨",
         hintOpened: "Бэчиэнньэ сылга биирдэ эрэ алдьанар ✨",
         saveBtn: "✨ Төлгөнү хаартысканан уурун",
+        shareBtn: "📤 Доҕотторго ыыт",
+        shareTitle: "Саҥа дьыллааҕы төлгө 2027 🎄",
+        shareText: "Бу алыптаах открытканы арыйан 2027 сыллааҕы төлгөҕүн бил! ✨",
         storySub: "Мин 2027 сыллааҕы алгыстаах төлгөм:",
         predictions: [
           "2027 сыл эн олоххор саҥа сырдык аартыгы арыйыа: баҕа санааҥ барыта туолуо, дьол-соргу тосхойуо! ✨",
@@ -792,6 +822,9 @@
         hintClosed: "Не отпускай палец, внутри скрыта магия ✨",
         hintOpened: "Печенька разламывается один раз в год ✨",
         saveBtn: "✨ Сохранить предсказание",
+        shareBtn: "📤 Поделиться открыткой",
+        shareTitle: "Новогодняя открытка 2027 🎄",
+        shareText: "Открой волшебную печеньку и узнай своё предсказание на 2027 год! ✨",
         storySub: "Моё пророчество на 2027 год:",
         predictions: [
           "2027 год станет твоей главной сценой: всё, за что ты возьмёшься с душой, превратится в громкую победу! ✨",
@@ -828,6 +861,11 @@
       document.cookie = `${key}=${encodeURIComponent(val)}; max-age=31536000; path=/`;
     }
 
+    function removeData(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
+      document.cookie = `${key}=; max-age=0; path=/`;
+    }
+
     function loadData(key) {
       try {
         const v = localStorage.getItem(key);
@@ -847,6 +885,7 @@
     const hintEl = document.getElementById('hint');
     const progressCircle = document.getElementById('progressCircle');
     const saveBtn = document.getElementById('saveBtn');
+    const shareBtn = document.getElementById('shareBtn');
     const fallbackEmoji = document.getElementById('fallbackEmoji');
     const openNameModalBtn = document.getElementById('openNameModalBtn');
     const nameModal = document.getElementById('nameModal');
@@ -859,7 +898,7 @@
       fallbackEmoji.style.display = 'block';
     };
 
-    const CIRCUMFERENCE = 484;
+    const CIRCUMFERENCE = 465;
     let currentLang = loadData('nfc_lang_27') || 'sah';
     let savedIndex = loadData(IDX_KEY);
     if (savedIndex !== null) savedIndex = parseInt(savedIndex, 10);
@@ -871,7 +910,7 @@
     if (isPresetName) saveData(NAME_KEY, userName);
     if (isPresetName) {
       envNameBtn.style.display = 'none';
-      openNameModalBtn.style.display = 'none';
+      openNameModalBtn.classList.remove('visible');
     }
 
     function updateTexts() {
@@ -883,15 +922,28 @@
       document.getElementById('nameBtnText').textContent = userName ? userName : t.nameBtn;
       document.getElementById('modalTitle').textContent = t.modalTitle;
       saveBtn.textContent = t.saveBtn;
+      shareBtn.textContent = t.shareBtn;
 
       if (savedIndex !== null && t.predictions[savedIndex]) {
         subtitleEl.textContent = t.subOpened;
         paper.textContent = t.predictions[savedIndex];
         hintEl.textContent = t.hintOpened;
+        paper.classList.add('open');
+        cookieBtn.classList.add('opened');
+        saveBtn.classList.add('visible');
+        shareBtn.classList.add('visible');
+        progressCircle.style.strokeDashoffset = 0;
+        if (fallbackEmoji.style.display === 'block') fallbackEmoji.textContent = '🎁';
       } else {
         subtitleEl.textContent = t.subClosed;
         paper.textContent = t.paperClosed;
         hintEl.textContent = t.hintClosed;
+        paper.classList.remove('open');
+        cookieBtn.classList.remove('opened');
+        saveBtn.classList.remove('visible');
+        shareBtn.classList.remove('visible');
+        progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
+        if (fallbackEmoji.style.display === 'block') fallbackEmoji.textContent = '🥠';
       }
     }
 
@@ -906,16 +958,11 @@
     document.getElementById('btnSah').addEventListener('click', () => setLang('sah'));
     document.getElementById('btnRu').addEventListener('click', () => setLang('ru'));
 
-    // Плавное 3D-вскрытие конверта, запуск музыки и показ верхней кнопки имени
     openEnvelopeBtn.addEventListener('click', () => {
       startMusic();
-      if (!fxCtx && AudioCtx) fxCtx = new AudioCtx();
-      if (fxCtx && fxCtx.state === 'suspended') fxCtx.resume();
       launchFireworks(window.innerWidth / 2, window.innerHeight / 2);
       envelopeScreen.classList.add('opening');
-      if (!isPresetName) {
-        setTimeout(() => openNameModalBtn.classList.add('visible'), 650);
-      }
+      if (!isPresetName) openNameModalBtn.classList.add('visible');
       if (navigator.vibrate) navigator.vibrate(30);
     });
 
@@ -935,77 +982,68 @@
       updateTexts();
     });
 
-    // Секретный сброс для съёмок (5 быстрых нажатий на заголовок)
+    nameModal.addEventListener('click', (e) => {
+      if (e.target === nameModal) nameModal.classList.remove('show');
+    });
+
     let resetTaps = 0;
     let resetTimer = null;
-    titleEl.addEventListener('click', () => {
+    titleEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
       resetTaps++;
       clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => { resetTaps = 0; }, 1200);
+      resetTimer = setTimeout(() => { resetTaps = 0; }, 1500);
       if (resetTaps >= 5) {
         resetTaps = 0;
-        localStorage.removeItem(IDX_KEY);
-        localStorage.removeItem(NAME_KEY);
-        document.cookie = `${IDX_KEY}=; max-age=0; path=/`;
-        document.cookie = `${NAME_KEY}=; max-age=0; path=/`;
+        savedIndex = null;
+        removeData(IDX_KEY);
         if (navigator.vibrate) navigator.vibrate(40);
-        location.reload();
+        updateTexts();
       }
     });
 
-    if (savedIndex !== null) {
-      cookieBtn.classList.add('opened');
-      paper.classList.add('open');
-      progressCircle.style.strokeDashoffset = 0;
-      saveBtn.classList.add('visible');
-      if (fallbackEmoji.style.display === 'block') fallbackEmoji.textContent = '🎁';
-    }
-
     setLang(currentLang);
 
-    // Удержание пальца на печеньке
-    let holdTimer = null;
-    let progress = 0;
-    const HOLD_DURATION = 1500;
-    const STEP = 30;
+    let holdAnimId = null;
+    let holdStartTime = null;
+    const HOLD_DURATION = 1350;
 
     function startHold(e) {
       if (e.cancelable) e.preventDefault();
       if (!fxCtx && AudioCtx) fxCtx = new AudioCtx();
       if (fxCtx && fxCtx.state === 'suspended') fxCtx.resume();
-
       if (savedIndex !== null) {
         const rect = cookieBtn.getBoundingClientRect();
         launchFireworks(rect.left + rect.width / 2, rect.top + rect.height / 2);
         return;
       }
-
-      if (holdTimer) clearInterval(holdTimer);
+      if (holdAnimId) cancelAnimationFrame(holdAnimId);
       cookieBtn.classList.add('holding');
-      if (navigator.vibrate) navigator.vibrate(25);
+      if (navigator.vibrate) navigator.vibrate(20);
+      holdStartTime = performance.now();
 
-      holdTimer = setInterval(() => {
-        progress += STEP;
-        const offset = CIRCUMFERENCE - (progress / HOLD_DURATION) * CIRCUMFERENCE;
-        progressCircle.style.strokeDashoffset = Math.max(0, offset);
-
-        if (progress >= HOLD_DURATION) {
-          clearInterval(holdTimer);
-          holdTimer = null;
+      function tick(now) {
+        const elapsed = now - holdStartTime;
+        const ratio = Math.min(1, elapsed / HOLD_DURATION);
+        progressCircle.style.strokeDashoffset = CIRCUMFERENCE - ratio * CIRCUMFERENCE;
+        if (ratio >= 1) {
+          holdAnimId = null;
           cookieBtn.classList.remove('holding');
           openCookie();
+        } else {
+          holdAnimId = requestAnimationFrame(tick);
         }
-      }, STEP);
+      }
+      holdAnimId = requestAnimationFrame(tick);
     }
 
     function cancelHold() {
       if (savedIndex !== null) return;
-      if (holdTimer) {
-        clearInterval(holdTimer);
-        holdTimer = null;
+      if (holdAnimId) {
+        cancelAnimationFrame(holdAnimId);
+        holdAnimId = null;
       }
       cookieBtn.classList.remove('holding');
-      progress = 0;
       progressCircle.style.strokeDashoffset = CIRCUMFERENCE;
     }
 
@@ -1014,14 +1052,8 @@
       playCookieCrunch();
       const rect = cookieBtn.getBoundingClientRect();
       launchFireworks(rect.left + rect.width / 2, rect.top + rect.height / 2);
-
       savedIndex = Math.floor(Math.random() * i18n.sah.predictions.length);
       saveData(IDX_KEY, savedIndex);
-
-      cookieBtn.classList.add('opened');
-      paper.classList.add('open');
-      saveBtn.classList.add('visible');
-      if (fallbackEmoji.style.display === 'block') fallbackEmoji.textContent = '🎁';
       updateTexts();
     }
 
@@ -1030,7 +1062,29 @@
     cookieBtn.addEventListener('pointerleave', cancelHold);
     cookieBtn.addEventListener('pointercancel', cancelHold);
 
-    // Генерация премиальной картинки для сторис (1080x1920)
+    shareBtn.addEventListener('click', async () => {
+      const t = i18n[currentLang];
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete('name');
+      cleanUrl.searchParams.set('id', 'gift_' + Math.random().toString(36).substring(2, 7));
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: t.shareTitle,
+            text: t.shareText,
+            url: cleanUrl.toString()
+          });
+        } catch (err) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(cleanUrl.toString());
+          const oldText = shareBtn.textContent;
+          shareBtn.textContent = currentLang === 'sah' ? '✅ Ссылка копияланна!' : '✅ Ссылка скопирована!';
+          setTimeout(() => { shareBtn.textContent = oldText; }, 2000);
+        } catch (err) {}
+      }
+    });
+
     saveBtn.addEventListener('click', () => {
       const t = i18n[currentLang];
       const canvas = document.createElement('canvas');
@@ -1049,7 +1103,7 @@
       ctx.lineWidth = 4;
       ctx.strokeRect(42, 42, 996, 1836);
 
-      for (let i = 0; i < 55; i++) {
+      for (let i = 0; i < 45; i++) {
         const sx = Math.random() * 1080;
         const sy = Math.random() * 1920;
         const sr = 3 + Math.random() * 6;
@@ -1118,7 +1172,7 @@
 
     const particles = ["✨", "⭐", "💛", "🎄"];
     function launchFireworks(centerX, centerY) {
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 14; i++) {
         createParticle(centerX, centerY);
       }
     }
@@ -1130,17 +1184,17 @@
       el.style.left = x + 'px';
       el.style.top = y + 'px';
       const angle = Math.random() * Math.PI * 2;
-      const dist = 80 + Math.random() * 120;
+      const dist = 75 + Math.random() * 110;
       el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
       el.style.setProperty('--dy', Math.sin(angle) * dist - 40 + 'px');
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1350);
+      setTimeout(() => el.remove(), 1200);
     }
 
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 24; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
-      const size = 3 + Math.random() * 5;
+      const size = 3 + Math.random() * 4;
       const isGold = i % 4 === 0;
       flake.style.width = size + 'px';
       flake.style.height = size + 'px';
@@ -1148,12 +1202,9 @@
       flake.style.background = isGold
         ? 'radial-gradient(circle, #ffe89e 0%, rgba(255,232,158,0) 75%)'
         : 'radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0) 75%)';
-      flake.style.boxShadow = isGold
-        ? '0 0 8px rgba(229, 193, 88, 0.6)'
-        : '0 0 6px rgba(255, 255, 255, 0.5)';
-      flake.style.setProperty('--op', (0.35 + Math.random() * 0.5).toFixed(2));
-      flake.style.setProperty('--drift', (-25 + Math.random() * 50) + 'px');
-      flake.style.animationDuration = (6 + Math.random() * 8) + 's';
+      flake.style.setProperty('--op', (0.35 + Math.random() * 0.45).toFixed(2));
+      flake.style.setProperty('--drift', (-20 + Math.random() * 40) + 'px');
+      flake.style.animationDuration = (7 + Math.random() * 7) + 's';
       flake.style.animationDelay = Math.random() * 6 + 's';
       document.body.appendChild(flake);
     }
